@@ -33,18 +33,41 @@ npm run dev      # http://localhost:4321
 npm run build    # sortie dans dist/
 ```
 
-## Mise en ligne (une seule fois)
+## Hébergement, coûts et propriété
 
-1. Créer un dépôt GitHub (ex. `vitality-asso`) et y pousser ce dossier sur la branche `main`.
-2. Dépôt > Settings > Pages > Source : **GitHub Actions**.
-3. Le workflow `.github/workflows/deploy.yml` publie à chaque push sur `main`.
-4. Domaine personnalisé (recommandé, ex. `vitality-asso.fr`, ~10 €/an) : Settings > Pages > Custom domain, puis enregistrements DNS chez le registrar. `SITE` et `BASE` sont injectés automatiquement par `configure-pages`.
-5. Brancher Pages CMS : se connecter sur https://app.pagescms.org avec le compte GitHub propriétaire, installer l'app GitHub sur le dépôt, ouvrir le projet, puis **Collaborators > Invite collaborator** avec l'e-mail du président.
+| Poste | Service | Coût |
+|---|---|---|
+| Hébergement | GitHub Pages (dépôt public) | 0 € — 1 Go de site, 100 Go de trafic/mois ([limites](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits)) |
+| Interface d'édition | Pages CMS, offre gratuite | 0 € ([pagescms.org](https://pagescms.org/)) |
+| Nom de domaine (facultatif) | .fr chez un registrar français | ≈ 10 €/an (vérifier le prix de **renouvellement**) |
+
+Adresse actuelle : https://intelliaflow.github.io/vitality-asso/
+
+**Le site doit appartenir à l'association** : créer un compte GitHub avec une adresse e-mail de l'asso, puis Settings > General > Transfer ownership. Acheter le domaine au nom de l'asso.
+
+## Mise en service
+
+1. Dépôt > Settings > Pages > Source : **GitHub Actions** (fait).
+2. Chaque push sur `main` publie le site ; un rebuild automatique a lieu chaque lundi pour retirer les rendez-vous passés.
+3. Domaine personnalisé : Settings > Pages > Custom domain, puis enregistrements DNS chez le registrar (A/AAAA vers GitHub Pages, ou CNAME pour `www`). HTTPS automatique. `SITE` et `BASE` sont injectés par `configure-pages`, rien à modifier dans le code.
+4. Pages CMS : se connecter sur https://app.pagescms.org avec le compte GitHub propriétaire, ouvrir le dépôt, puis **Collaborators > Invite collaborator** (e-mail du président et d'un suppléant).
+5. Faire une première modification d'essai avec `GUIDE-MISE-A-JOUR.md`.
+
+## Contenus éditables
+
+| Rubrique CMS | Fichier(s) | Champs notables |
+|---|---|---|
+| Infos de l'association | `src/content/infos/association.yml` | présentation, saison, téléphone, WhatsApp, cotisation, lieux, IBAN, galerie |
+| Activités | `src/content/activites/*.md` | horaire, lieu, tarif, photo ou illustration, publié |
+| Rendez-vous | `src/content/rendez-vous/*.md` | date, heure, lieu, affiche, annulé, publié |
+
+Un champ vide masque l'élément correspondant. Le schéma Zod (`src/content.config.ts`) bloque la publication si un champ obligatoire manque : l'ancienne version reste en ligne.
 
 ## Choix assumés
 
 - Pas de formulaire de contact : pas de backend, pas de spam, pas de données personnelles stockées. Lien `mailto:` dès qu'un e-mail est renseigné.
 - Pas de carte embarquée : lien OpenStreetMap (zéro traceur, zéro poids).
+- Pas de page « activités de Villerville » : lien vers l'agenda officiel inDeauville à la place (pas de double saisie).
 - Pas d'intégration du flux Instagram : l'API Meta exige un compte pro + jeton qui expire, et injecte des traceurs. Lien simple.
 - Photos servies depuis `public/` (pas d'optimisation Astro) car c'est ce que Pages CMS sait écrire simplement. Demander des JPEG < 500 Ko (voir guide).
 - Une impression de la page (Ctrl+P) donne un programme propre pour le panneau de la mairie.

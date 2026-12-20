@@ -1,50 +1,63 @@
 # Mettre à jour le site de Vitality Asso
 
-Tout se fait depuis un navigateur, sur ordinateur, tablette ou téléphone. Aucune installation.
+Vous ne pouvez pas casser le site : si un champ obligatoire est oublié, la modification est refusée et l'ancienne version reste en ligne. Toutes les versions sont conservées.
+
+- Tout se fait dans un navigateur, sur ordinateur, tablette ou téléphone.
+- Une modification apparaît sur le site **au bout de 2 minutes environ**. Rechargez la page pour la voir.
+- Quelques boutons sont en anglais : **Save** = Enregistrer, **Add** / **New** = Ajouter.
+- Les rendez-vous passés disparaissent tout seuls.
 
 ## Se connecter
 
 1. Ouvrez l'e-mail d'invitation « Pages CMS » et cliquez sur le lien.
-2. Connectez-vous avec la même adresse e-mail. Vous recevez un lien de connexion par e-mail.
-3. Le projet « vitality-asso » s'ouvre. Le menu de gauche a trois rubriques.
+2. Saisissez la même adresse e-mail que celle qui a reçu l'invitation.
+3. Cliquez sur le lien de connexion reçu par e-mail.
+4. Le projet **vitality-asso** s'ouvre, menu à gauche.
 
 ## Les trois rubriques
 
-| Rubrique | Ce qu'on y change |
+| Rubrique | Ce que vous y changez |
 |---|---|
-| Infos de l'association | Présentation, saison, contact, cotisation, lieux |
-| Activités | Une fiche par activité : horaire, lieu, animateur, tarif, photo |
-| Rendez-vous | Les dates à venir : séance découverte, rando, sortie en mer |
+| Rendez-vous | Les dates à venir |
+| Activités | Horaire, lieu, animateur, tarif, photo de chaque activité |
+| Infos de l'association | Présentation, téléphone, WhatsApp, cotisation, lieux, IBAN, photos |
+
+Un champ vide n'apparaît pas sur le site.
 
 ## Ajouter un rendez-vous
 
-1. **Rendez-vous** > **Ajouter**.
-2. Remplissez au minimum le titre et la date. Heure et lieu sont conseillés.
-3. Cliquez sur **Enregistrer**.
-4. Le site est à jour en 2 minutes environ.
+1. **Rendez-vous** > **Add** / **New**.
+2. Remplissez au minimum **Titre** et **Date** (heure et lieu conseillés).
+3. Vérifiez que **Publié sur le site** est coché.
+4. **Save**.
 
-Les rendez-vous passés disparaissent tout seuls. Inutile de les supprimer.
+## Annoncer une annulation
 
-## Modifier l'horaire d'une activité
+1. **Rendez-vous** > cliquez sur le rendez-vous.
+2. Cochez **Annulé**.
+3. **Save**. Le rendez-vous apparaît barré avec un tampon « Annulé ». Ne le supprimez pas.
+
+## Changer un horaire ou un tarif
 
 1. **Activités** > cliquez sur l'activité.
-2. Champ **Jour et horaire**, par exemple : `Mardi, 10 h – 11 h`.
-3. **Enregistrer**.
+2. Modifiez **Jour et horaire** (ex. « Mardi, 18 h 30 – 19 h 30 ») ou **Tarif**.
+3. **Save**. Vide = « Horaires sur demande ».
 
-Laissez le champ vide pour afficher « Horaires sur demande ».
+## Masquer une activité
 
-## Masquer une activité sans la supprimer
+Décochez **Publié sur le site**, puis **Save**. Recochez pour la remettre.
 
-Décochez **Publié sur le site** puis enregistrez. Recochez pour la remettre.
+## Photos
 
-## Ajouter une photo
-
-Dans une activité, champ **Photo** > envoyez l'image.
-
-- Format JPEG, en mode paysage.
-- Taille raisonnable : moins de 500 Ko (sur téléphone, choisissez « taille moyenne » à l'envoi).
-- Uniquement des photos dont l'association a l'accord des personnes visibles.
+- JPEG, en largeur, moins de 500 Ko (taille « moyenne » sur téléphone).
+- Seulement des photos prises par l'asso, avec l'accord des personnes reconnaissables.
+- Une photo d'activité remplace son petit dessin rond.
 
 ## En cas de souci
 
-Chaque modification est conservée dans un historique. Rien ne peut être perdu définitivement : contactez Anis, qui peut revenir à la version précédente en une minute.
+| Situation | Que faire |
+|---|---|
+| La modification n'apparaît pas | Attendre 2 minutes, recharger la page |
+| Save refuse d'enregistrer | Un champ obligatoire est vide (signalé en rouge) |
+| Pas d'e-mail de connexion | Regarder dans les courriers indésirables |
+| Suppression par erreur | Prévenir Anis : rien n'est perdu |

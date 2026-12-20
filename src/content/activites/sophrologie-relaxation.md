@@ -5,7 +5,7 @@ resume: Qi Gong, sophrologie et pleine conscience. Un temps pour ralentir, récu
 quand: "Mardi, 18 h 30 – 19 h 30"
 lieu: Salle des maquettes
 intervenant: Nathalie Nguyen
-tarif: Gratuit, sur inscription
+tarif: 8 € la séance (certains ateliers sont gratuits)
 photo: ""
 illustration: relaxation
 ordre: 10

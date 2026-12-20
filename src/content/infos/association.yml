@@ -20,14 +20,17 @@ adhesion: >-
   de la cotisation, écrivez-nous ou passez nous voir à la fin d’une séance.
 lieux:
   - nom: Espace Patrick Grainville
-    adresse: Rue des Poilus, 14113 Villerville
-    precision: Séances de Qi Gong
+    adresse: 11 rue des Poilus, 14113 Villerville
+    precision: Qi Gong par temps de pluie
   - nom: Salle des maquettes
-    adresse: Rue des Poilus, 14113 Villerville
+    adresse: 11 rue des Poilus, 14113 Villerville
     precision: Ateliers de relaxation et de Tai Chi
   - nom: Esplanade du Club Nautique
     adresse: Villerville
-    precision: Séances en plein air quand le temps le permet, départ des sorties en mer
+    precision: Qi Gong en plein air, départ des sorties en mer et du nettoyage de plage
+  - nom: Parc des Graves
+    adresse: Esplanade, poste de secours, 14113 Villerville
+    precision: Départ des balades du samedi
 don_texte: >-
   Vous aimez ce que nous faisons ? Un don, même modeste, nous aide à poursuivre
   les activités et à lancer de nouveaux projets. Chacun donne ce qu’il souhaite,

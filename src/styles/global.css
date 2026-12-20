@@ -224,6 +224,14 @@ h2::before, h2::after { content: ''; flex: 1; border-top: 1px solid var(--encre)
   font-variant: small-caps; letter-spacing: .1em; font-size: .9rem;
 }
 .quand-ou { color: var(--encre-douce); }
+.rdv.annule h3 { color: var(--encre-douce); text-decoration: line-through; text-decoration-thickness: 1px; }
+.rdv.annule .quand-ou, .rdv.annule .calendrier { text-decoration: line-through; text-decoration-thickness: 1px; opacity: .6; }
+.annule-tampon {
+  display: inline-block; margin-left: .6rem; padding: .05rem .5rem;
+  border: 2px solid var(--rouge); color: var(--rouge); transform: rotate(-4deg);
+  font-family: var(--titre); font-variant: small-caps; letter-spacing: .08em; font-size: .95rem;
+  text-decoration: none;
+}
 .capitale { display: inline-block; }
 .capitale::first-letter { text-transform: uppercase; }
 .agenda-vide { text-align: center; font-style: italic; }

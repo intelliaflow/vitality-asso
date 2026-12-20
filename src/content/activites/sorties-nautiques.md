@@ -1,8 +1,8 @@
 ---
 titre: Sorties nautiques
 famille: plein-air
-resume: Sorties en mer accompagnées, au départ de l’esplanade du Club Nautique de Villerville.
-quand: ""
+resume: Kayak, paddle et sorties en barque, accompagnés, au départ de l’esplanade du Club Nautique de Villerville.
+quand: "À la belle saison"
 lieu: Esplanade du Club Nautique
 intervenant: ""
 tarif: ""

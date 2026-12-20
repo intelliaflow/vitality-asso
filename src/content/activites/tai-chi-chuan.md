@@ -2,13 +2,13 @@
 titre: Tai Chi Chuan
 famille: bien-etre
 resume: Une pratique douce qui associe mouvements lents, respiration et détente. Pour découvrir ou redécouvrir, ouvert à tous.
-quand: "Vendredi, 18 h"
+quand: "Ateliers découverte, en fin d’après-midi"
 lieu: Salle des maquettes
 intervenant: ""
-tarif: ""
+tarif: Gratuit
 photo: ""
 illustration: tai-chi
 ordre: 30
 publie: true
 ---
-Des séances de découverte sont proposées régulièrement : c’est le meilleur moyen d’essayer.
+Ateliers découverte gratuits d’une heure, à des dates annoncées dans l’agenda. Prévoir une tenue ample et souple et des chaussures de salle.

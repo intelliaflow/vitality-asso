@@ -236,6 +236,7 @@ const osm = (q: string) => `https://www.openstreetmap.org/search?query=${encodeU
     <p>{infos.nom} · association loi 1901 déclarée le {dateLongue(infos.date_declaration).replace(/^\S+ /, '')} · RNA {infos.rna}</p>
     <p>Siège : {infos.siege}</p>
     <p><a href="#haut">Retour en haut de page</a> · <a href={withBase('/mentions-legales/')}>Mentions légales</a></p>
+    <p class="colophon">Site composé à la main par Anis Fennia · 2026</p>
   </footer>
 
   <script>

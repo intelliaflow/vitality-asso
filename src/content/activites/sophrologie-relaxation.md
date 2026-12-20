@@ -1,7 +1,7 @@
 ---
 titre: Atelier de relaxation
 famille: bien-etre
-resume: Qi Gong, sophrologie et pleine conscience. Un temps pour ralentir, récupérer et installer le calme.
+resume: Sophrologie et pleine conscience. Un temps pour ralentir, récupérer et installer le calme.
 quand: "Mardi, 18 h 30 – 19 h 30"
 lieu: Salle des maquettes
 intervenant: Nathalie Nguyen

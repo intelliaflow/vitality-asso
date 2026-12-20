@@ -291,6 +291,21 @@ h2::before, h2::after { content: ''; flex: 1; border-top: 1px solid var(--encre)
 .carte-postale img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; filter: sepia(.15); }
 .carte-postale figcaption { font-style: italic; font-size: .9rem; text-align: center; padding: .4rem 0 .5rem; }
 
+/* ---------- Partenaires: a "with thanks to" credit list, as in a printed programme ---------- */
+.partenaires {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; gap: 0 2rem; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+}
+.partenaires-intro { text-align: center; font-style: italic; margin-top: -.5rem; }
+.partenaire { text-align: center; padding: 1rem .5rem; border-bottom: 1px dashed var(--filet); }
+.partenaire-logo {
+  display: block; height: 3.2rem; width: auto; max-width: 9rem; margin: 0 auto .5rem;
+  object-fit: contain; filter: grayscale(1) sepia(.35) contrast(1.05); mix-blend-mode: multiply;
+}
+.partenaire-nom { font-family: var(--titre); font-variant: small-caps; letter-spacing: .05em; font-size: 1.15rem; margin: 0 0 .2rem; }
+.partenaire-nom a { color: var(--encre); }
+.partenaire-apport { font-style: italic; color: var(--encre-douce); font-size: .95rem; margin: 0; }
+
 /* ---------- Adhésion / contact ---------- */
 .encadre {
   margin-top: 2.5rem; padding: .25rem 1.5rem 1rem;
@@ -453,10 +468,10 @@ h2::before, h2::after { content: ''; flex: 1; border-top: 1px solid var(--encre)
   .anime main h2.vu::before, .anime main h2.vu::after { transform: none; }
 
   /* Rows settle in. */
-  .anime :is(.activite, .rdv, .lieux li, .encadre, .virement, .carte-postale) {
+  .anime :is(.activite, .rdv, .lieux li, .encadre, .virement, .carte-postale, .partenaire) {
     opacity: 0; translate: 0 20px; transition: opacity .7s ease-out, translate .7s ease-out;
   }
-  .anime :is(.activite, .rdv, .lieux li, .encadre, .virement, .carte-postale).vu { opacity: 1; translate: none; }
+  .anime :is(.activite, .rdv, .lieux li, .encadre, .virement, .carte-postale, .partenaire).vu { opacity: 1; translate: none; }
   .anime .lieux li:nth-child(2) { transition-delay: .12s; }
   .anime .lieux li:nth-child(3) { transition-delay: .24s; }
 

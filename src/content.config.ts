@@ -79,4 +79,16 @@ const rendezVous = defineCollection({
   }),
 });
 
-export const collections = { infos, activites, 'rendez-vous': rendezVous };
+const partenaires = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/partenaires' }),
+  schema: z.object({
+    nom: z.string(),
+    contribution: optional,
+    lien: optional,
+    logo: optional,
+    ordre: z.number().default(100),
+    publie: z.boolean().default(true),
+  }),
+});
+
+export const collections = { infos, activites, 'rendez-vous': rendezVous, partenaires };

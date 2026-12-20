@@ -95,3 +95,15 @@ content:
       - { name: a_confirmer, label: Date à confirmer, type: boolean, default: false, description: "Affiche « Date à confirmer ». Décochez dès que la date est sûre" }
       - { name: annule, label: Annulé (météo, imprévu…), type: boolean, default: false, description: "Affiche un tampon « Annulé » sans supprimer le rendez-vous" }
       - { name: publie, label: Publié sur le site, type: boolean, default: true }
+
+  - name: partenaires
+    label: Partenaires
+    type: collection
+    path: src/content/partenaires
+    fields:
+      - { name: nom, label: Nom du partenaire, type: string, required: true }
+      - { name: contribution, label: Ce qu'il apporte (une phrase), type: string, description: "Exemple : Prête la salle pour les ateliers du mardi" }
+      - { name: lien, label: Site ou page Facebook (facultatif), type: string, description: "Adresse complète, commençant par https://" }
+      - { name: logo, label: Logo (facultatif), type: image, description: "Affiché en petit, en noir et blanc pour rester dans le style du site" }
+      - { name: ordre, label: Ordre d'affichage, type: number, default: 100, description: "Les plus petits nombres s'affichent en premier" }
+      - { name: publie, label: Publié sur le site, type: boolean, default: true }

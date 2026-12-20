@@ -27,6 +27,9 @@ const rendezVous = (await getCollection('rendez-vous', ({ data }) => data.publie
   .filter((r) => isoJour(r.data.date) >= aujourdhui)
   .sort((a, b) => a.data.date.valueOf() - b.data.date.valueOf());
 
+const partenaires = (await getCollection('partenaires', ({ data }) => data.publie))
+  .sort((a, b) => a.data.ordre - b.data.ordre || a.data.nom.localeCompare(b.data.nom, 'fr'));
+
 const annee = infos.date_declaration.getFullYear();
 const osm = (q: string) => `https://www.openstreetmap.org/search?query=${encodeURIComponent(q)}`;
 ---
@@ -183,6 +186,22 @@ const osm = (q: string) => `https://www.openstreetmap.org/search?query=${encodeU
       </section>
     )}
 
+    {partenaires.length > 0 && (
+      <section id="partenaires" aria-labelledby="t-partenaires">
+        <h2 id="t-partenaires"><span>Ils nous accompagnent</span></h2>
+        <p class="note partenaires-intro">Merci à celles et ceux qui font vivre l’association.</p>
+        <ul class="partenaires" role="list">
+          {partenaires.map(({ data }) => (
+            <li class="partenaire">
+              {data.logo && <img class="partenaire-logo" src={withBase(data.logo)} alt="" loading="lazy" decoding="async" />}
+              <p class="partenaire-nom">{data.lien ? <a href={data.lien}>{data.nom}</a> : data.nom}</p>
+              {data.contribution && <p class="partenaire-apport">{data.contribution}</p>}
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
     <section id="contact" aria-labelledby="t-contact">
       <h2 id="t-contact"><span>Nous contacter</span></h2>
       {infos.whatsapp && (
@@ -245,7 +264,7 @@ const osm = (q: string) => `https://www.openstreetmap.org/search?query=${encodeU
           if (e.isIntersecting) { e.target.classList.add('vu'); io.unobserve(e.target); }
         }
       }, { threshold: 0.2 });
-      document.querySelectorAll('.bandeau, main h2, .activite, .rdv, .lieux li, .encadre, .virement, .tampon, .merci, .carte-postale, .mer-carte')
+      document.querySelectorAll('.bandeau, main h2, .activite, .rdv, .lieux li, .encadre, .virement, .tampon, .merci, .carte-postale, .mer-carte, .partenaire')
         .forEach((el) => io.observe(el));
     }
 

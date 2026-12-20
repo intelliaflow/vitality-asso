@@ -5,10 +5,10 @@ resume: Une pratique douce qui associe mouvements lents, respiration et détente
 quand: "Ateliers découverte d’une heure, dates dans l’agenda"
 lieu: Salle des maquettes
 intervenant: ""
-tarif: Gratuit
+tarif: Gratuit pour les adhérents, 5 € pour les non-adhérents
 photo: ""
 illustration: tai-chi
 ordre: 30
 publie: true
 ---
-Ateliers découverte gratuits d’une heure, à des dates annoncées dans l’agenda. Prévoir une tenue ample et souple et des chaussures de salle.
+Séances d’une heure, à des dates annoncées dans l’agenda. Vous pouvez venir essayer avant d’adhérer. Prévoir une tenue ample et souple et des chaussures de salle.

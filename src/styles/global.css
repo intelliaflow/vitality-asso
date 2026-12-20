@@ -149,7 +149,7 @@ h2::before, h2::after { content: ''; flex: 1; border-top: 1px solid var(--encre)
   color: var(--rouge); transform: rotate(-9deg);
   display: grid; place-content: center; text-align: center;
   font-family: var(--titre); font-variant: small-caps; font-size: .72rem;
-  line-height: 1.15; letter-spacing: .06em; opacity: .85;
+  line-height: 1.15; letter-spacing: .06em;
 }
 .tampon b { font-size: 1.35rem; letter-spacing: .04em; }
 @media (max-width: 34rem) { .tampon { display: none; } }
@@ -457,7 +457,7 @@ h2::before, h2::after { content: ''; flex: 1; border-top: 1px solid var(--encre)
 
   /* The rubber stamp lands on the paper. */
   .anime .tampon { opacity: 0; scale: 1.8; transition: opacity .25s ease-in .5s, scale .35s cubic-bezier(.3, 1.6, .5, 1) .5s; }
-  .anime .tampon.vu { opacity: .85; scale: 1; }
+  .anime .tampon.vu { opacity: 1; scale: 1; }
 
   .anime .merci { opacity: 0; letter-spacing: .35em; transition: opacity 1s, letter-spacing 1.2s ease-out; }
   .anime .merci.vu { opacity: 1; letter-spacing: normal; }

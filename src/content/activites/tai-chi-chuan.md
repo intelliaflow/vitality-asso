@@ -4,7 +4,7 @@ famille: bien-etre
 resume: Une pratique douce qui associe mouvements lents, respiration et détente. Pour découvrir ou redécouvrir, ouvert à tous.
 quand: "Ateliers découverte d’une heure, dates dans l’agenda"
 lieu: Salle des maquettes
-intervenant: ""
+intervenant: Fred Jacquet
 tarif: Gratuit pour les adhérents, 5 € pour les non-adhérents
 photo: ""
 illustration: tai-chi

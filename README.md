@@ -2,6 +2,13 @@
 
 Site vitrine de l'association Vitality Asso (Villerville, Calvados). Une page programme, une page mentions légales, une 404.
 
+## Documentation
+
+| Document | Pour qui |
+|---|---|
+| [docs/dossier-presentation.md](docs/dossier-presentation.md) | Bureau de l'association : contenu, hébergement, coûts, décisions, mise en service |
+| [docs/guide-mise-a-jour.md](docs/guide-mise-a-jour.md) | Éditeur du site (président) : mises à jour pas à pas, sans connaissance technique |
+
 ## Stack
 
 | Brique | Choix | Pourquoi |
@@ -52,7 +59,7 @@ Adresse actuelle : https://intelliaflow.github.io/vitality-asso/
 2. Chaque push sur `main` publie le site ; un rebuild automatique a lieu chaque lundi pour retirer les rendez-vous passés.
 3. Domaine personnalisé : Settings > Pages > Custom domain, puis enregistrements DNS chez le registrar (A/AAAA vers GitHub Pages, ou CNAME pour `www`). HTTPS automatique. `SITE` et `BASE` sont injectés par `configure-pages`, rien à modifier dans le code.
 4. Pages CMS : se connecter sur https://app.pagescms.org avec le compte GitHub propriétaire, ouvrir le dépôt, puis **Collaborators > Invite collaborator** (e-mail du président et d'un suppléant).
-5. Faire une première modification d'essai avec `GUIDE-MISE-A-JOUR.md`.
+5. Faire une première modification d'essai avec le guide [`docs/guide-mise-a-jour.md`](docs/guide-mise-a-jour.md).
 
 ## Contenus éditables
 

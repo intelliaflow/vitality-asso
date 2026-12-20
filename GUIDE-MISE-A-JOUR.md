@@ -6,6 +6,7 @@ Vous ne pouvez pas casser le site : si un champ obligatoire est oublié, la modi
 - Une modification apparaît sur le site **au bout de 2 minutes environ**. Rechargez la page pour la voir.
 - Quelques boutons sont en anglais : **Save** = Enregistrer, **Add** / **New** = Ajouter.
 - Les rendez-vous passés disparaissent tout seuls.
+- La rubrique « La mer à Villerville » (marée, coefficient, vent) se met à jour toute seule chaque matin : rien à saisir. Pour le groupe WhatsApp, partagez le lien du site au lieu de la capture d’écran. Si elle disparaît plus de 3 jours, prévenez Anis.
 
 ## Se connecter
 

@@ -1,0 +1,94 @@
+# Pages CMS configuration (https://pagescms.org): the editing interface used by the association.
+media:
+  - name: photos
+    label: Photos
+    input: public/images
+    output: /images
+    extensions: [jpg, jpeg, png, webp]
+
+content:
+  - name: association
+    label: Infos de l'association
+    type: file
+    path: src/content/infos/association.yml
+    fields:
+      - { name: nom, label: Nom, type: string, required: true }
+      - { name: accroche, label: Phrase sous le titre, type: string, required: true }
+      - { name: saison, label: Saison affichée, type: string, required: true, description: "Exemple : 2026 – 2027" }
+      - { name: presentation, label: Présentation (premier paragraphe), type: text, required: true }
+      - { name: commune, label: Commune, type: string, required: true }
+      - { name: siege, label: Adresse du siège, type: string, required: true }
+      - { name: email, label: Adresse e-mail de contact, type: string, description: "Laisser vide pour ne pas l'afficher" }
+      - { name: telephone, label: Téléphone, type: string, description: "Laisser vide pour ne pas l'afficher" }
+      - { name: instagram, label: Lien Instagram, type: string }
+      - { name: facebook, label: Lien Facebook, type: string }
+      - { name: adhesion, label: Texte « Adhérer », type: text, required: true, description: "Montant de la cotisation, période, comment s'inscrire" }
+      - { name: don_texte, label: Texte « Soutenir l'association », type: text, description: "Laisser l'IBAN vide pour masquer la rubrique" }
+      - { name: iban, label: IBAN pour les dons, type: string, pattern: "^$|^[A-Z]{2}[0-9]{2}[A-Z0-9 ]{11,40}$" }
+      - { name: bic, label: BIC (facultatif), type: string }
+      - name: lieux
+        label: Lieux d'activité
+        type: object
+        list: true
+        fields:
+          - { name: nom, label: Nom du lieu, type: string, required: true }
+          - { name: adresse, label: Adresse, type: string, required: true }
+          - { name: precision, label: Précision (facultatif), type: string }
+      - name: galerie
+        label: Photos « En images »
+        description: "4 à 8 photos conseillées. Laisser vide pour masquer la rubrique."
+        type: object
+        list: true
+        fields:
+          - { name: photo, label: Photo, type: image, required: true }
+          - { name: legende, label: Légende, type: string }
+      - { name: directeur_publication, label: Responsable de la publication (mentions légales), type: string }
+      - { name: rna, label: Numéro RNA, type: string, readonly: true }
+      - { name: date_declaration, label: Date de déclaration, type: date, readonly: true }
+
+  - name: activites
+    label: Activités
+    type: collection
+    path: src/content/activites
+    fields:
+      - { name: titre, label: Nom de l'activité, type: string, required: true }
+      - name: famille
+        label: Rubrique
+        type: select
+        required: true
+        options:
+          values:
+            - { value: bien-etre, label: "Bien-être & relaxation" }
+            - { value: plein-air, label: Plein air }
+      - { name: resume, label: Résumé (une ou deux phrases), type: text, required: true }
+      - { name: quand, label: Jour et horaire, type: string, description: "Exemple : Mardi, 10 h – 11 h. Vide = « Horaires sur demande »" }
+      - { name: lieu, label: Lieu, type: string }
+      - { name: intervenant, label: Animé par, type: string }
+      - { name: tarif, label: Tarif, type: string }
+      - { name: photo, label: Photo (facultatif), type: image, description: "Remplace l'illustration si renseignée" }
+      - name: illustration
+        label: Illustration (si pas de photo)
+        type: select
+        options:
+          values:
+            - { value: tai-chi, label: Tai Chi }
+            - { value: qi-gong, label: Qi Gong au bâton }
+            - { value: relaxation, label: Relaxation }
+            - { value: randonnee, label: Randonnée }
+            - { value: nautique, label: Voile }
+      - { name: ordre, label: Ordre d'affichage, type: number, default: 50, description: "Plus petit = plus haut dans la liste" }
+      - { name: publie, label: Publié sur le site, type: boolean, default: true }
+      - { name: body, label: Détails pratiques, type: rich-text }
+
+  - name: rendez-vous
+    label: Rendez-vous
+    type: collection
+    path: src/content/rendez-vous
+    fields:
+      - { name: titre, label: Titre, type: string, required: true }
+      - { name: date, label: Date, type: date, required: true }
+      - { name: heure, label: Heure, type: string, description: "Exemple : 10 h 30" }
+      - { name: lieu, label: Lieu, type: string }
+      - { name: resume, label: Description courte, type: text }
+      - { name: affiche, label: Affiche ou photo (facultatif), type: image }
+      - { name: publie, label: Publié sur le site, type: boolean, default: true }

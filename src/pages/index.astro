@@ -1,0 +1,239 @@
+---
+import { getCollection, getEntry, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Vagues from '../components/Vagues.astro';
+import Affiche from '../components/Affiche.astro';
+import Vignette from '../components/Vignette.astro';
+import { withBase, jour, mois, dateLongue, isoJour, telHref } from '../lib/format';
+
+const infos = (await getEntry('infos', 'association'))!.data;
+
+const activites = await Promise.all(
+  (await getCollection('activites', ({ data }) => data.publie))
+    .sort((a, b) => a.data.ordre - b.data.ordre)
+    .map(async (a) => ({ ...a, Contenu: (await render(a)).Content })),
+);
+const familles = [
+  { id: 'bien-etre', titre: 'Bien-être & relaxation' },
+  { id: 'plein-air', titre: 'Plein air' },
+] as const;
+
+// Past events are dropped at build time, and hidden in the browser between builds.
+const aujourdhui = isoJour(new Date());
+const rendezVous = (await getCollection('rendez-vous', ({ data }) => data.publie))
+  .filter((r) => isoJour(r.data.date) >= aujourdhui)
+  .sort((a, b) => a.data.date.valueOf() - b.data.date.valueOf());
+
+const annee = infos.date_declaration.getFullYear();
+const osm = (q: string) => `https://www.openstreetmap.org/search?query=${encodeURIComponent(q)}`;
+---
+<Base>
+  <header class="entete">
+    <p class="surtitre">{infos.commune} · Côte Fleurie</p>
+    <h1 class="titre">{infos.nom}</h1>
+    <p class="accroche">{infos.accroche}</p>
+    <Vagues />
+    <p class="saison">Programme de la saison <strong>{infos.saison}</strong></p>
+    <nav aria-label="Sommaire">
+      <ul class="sommaire">
+        <li><a href="#activites">Activités</a></li>
+        <li><a href="#rendez-vous">Rendez-vous</a></li>
+        <li><a href="#lieux">Lieux</a></li>
+        <li><a href="#adhesion">Adhésion</a></li>
+        {infos.iban && <li><a href="#soutenir">Soutenir</a></li>}
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="contenu">
+    <figure class="bandeau"><Affiche /></figure>
+
+    <section class="intro" aria-label="Présentation">
+      <p class="lettrine">{infos.presentation}</p>
+      <p class="tampon" aria-hidden="true"><span>Association<br />loi 1901</span><b>{annee}</b></p>
+    </section>
+
+    <section id="activites" aria-labelledby="t-activites">
+      <h2 id="t-activites"><span>Les activités</span></h2>
+      {familles.map((f) => {
+        const liste = activites.filter((a) => a.data.famille === f.id);
+        return liste.length > 0 && (
+          <div class="famille">
+            <h3 class="famille-titre">{f.titre}</h3>
+            <ul class="programme" role="list">
+              {liste.map(({ data, Contenu }) => (
+                <li class="activite">
+                  <h4 class="ligne">
+                    <span class="nom">{data.titre}</span>
+                    <span class="points" aria-hidden="true"></span>
+                    <span class="quand">{data.quand ?? 'Horaires sur demande'}</span>
+                  </h4>
+                  {data.photo ? (
+                    <img class="photo" src={withBase(data.photo)} alt="" loading="lazy" decoding="async" />
+                  ) : data.illustration && <Vignette sujet={data.illustration} class="medaillon" />}
+                  <p class="resume">{data.resume}</p>
+                  <div class="detail"><Contenu /></div>
+                  {(data.lieu || data.intervenant || data.tarif) && (
+                    <dl class="fiche">
+                      {data.lieu && <><dt>Lieu</dt><dd>{data.lieu}</dd></>}
+                      {data.intervenant && <><dt>Animé par</dt><dd>{data.intervenant}</dd></>}
+                      {data.tarif && <><dt>Tarif</dt><dd>{data.tarif}</dd></>}
+                    </dl>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </div>
+        );
+      })}
+    </section>
+
+    <Vagues class="separateur" />
+
+    <section id="rendez-vous" aria-labelledby="t-rdv">
+      <h2 id="t-rdv"><span>Prochains rendez-vous</span></h2>
+      {rendezVous.length > 0 ? (
+        <ol class="agenda" role="list">
+          {rendezVous.map(({ data }) => (
+            <li class="rdv" data-date={isoJour(data.date)}>
+              <time class="calendrier" datetime={isoJour(data.date)}>
+                <span class="j">{jour(data.date)}</span>
+                <span class="m">{mois(data.date)}</span>
+              </time>
+              <div>
+                <h3>{data.titre}</h3>
+                <p class="quand-ou">
+                  <span class="capitale">{dateLongue(data.date)}</span>
+                  {data.heure && <>, {data.heure}</>}
+                  {data.lieu && <> · {data.lieu}</>}
+                </p>
+                {data.resume && <p>{data.resume}</p>}
+                {data.affiche && <p><a href={withBase(data.affiche)}>Voir l’affiche<span class="sr"> : {data.titre}</span></a></p>}
+              </div>
+            </li>
+          ))}
+        </ol>
+      ) : null}
+      <p class="agenda-vide" hidden={rendezVous.length > 0}>
+        Pas de date annoncée pour le moment. Les prochaines séances et sorties sont publiées
+        {infos.instagram ? <> sur <a href={infos.instagram}>notre Instagram</a></> : ' ici'} dès qu'elles sont fixées.
+      </p>
+    </section>
+
+    <Vagues class="separateur" />
+
+    <section id="lieux" aria-labelledby="t-lieux">
+      <h2 id="t-lieux"><span>Où nous trouver</span></h2>
+      <ul class="lieux" role="list">
+        {infos.lieux.map((l) => (
+          <li>
+            <h3>{l.nom}</h3>
+            <p>{l.adresse}</p>
+            {l.precision && <p class="note">{l.precision}</p>}
+            <p><a href={osm(`${l.nom}, ${l.adresse}`)}>Voir sur la carte<span class="sr"> : {l.nom}</span></a></p>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    {infos.galerie.length > 0 && (
+      <section id="images" aria-labelledby="t-images">
+        <h2 id="t-images"><span>En images</span></h2>
+        <ul class="galerie" role="list">
+          {infos.galerie.map((g) => (
+            <li>
+              <figure class="carte-postale">
+                <img src={withBase(g.photo)} alt={g.legende ?? ''} loading="lazy" decoding="async" />
+                {g.legende && <figcaption>{g.legende}</figcaption>}
+              </figure>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    <section id="adhesion" class="encadre" aria-labelledby="t-adhesion">
+      <h2 id="t-adhesion"><span>Adhérer</span></h2>
+      <p>{infos.adhesion}</p>
+    </section>
+
+    {infos.iban && (
+      <section id="soutenir" aria-labelledby="t-soutenir">
+        <h2 id="t-soutenir"><span>Soutenir l’association</span></h2>
+        {infos.don_texte && <p>{infos.don_texte}</p>}
+        <div class="virement">
+          <p class="etiquette">Par virement bancaire</p>
+          <p class="iban" id="iban">{infos.iban.replace(/\s+/g, '').match(/.{1,4}/g)!.map((g) => <><span>{g}</span>{' '}</>)}</p>
+          {infos.bic && <p class="bic">BIC {infos.bic}</p>}
+          <p class="virement-titulaire">Bénéficiaire : {infos.nom}</p>
+          <button type="button" class="copier" data-copie="iban" hidden>Copier l’IBAN</button>
+        </div>
+        <p class="merci">Merci !</p>
+      </section>
+    )}
+
+    <section id="contact" aria-labelledby="t-contact">
+      <h2 id="t-contact"><span>Nous écrire</span></h2>
+      <ul class="contact" role="list">
+        {infos.email && <li><span class="etiquette">Courriel</span> <a href={`mailto:${infos.email}`}>{infos.email}</a></li>}
+        {infos.telephone && <li><span class="etiquette">Téléphone</span> <a href={telHref(infos.telephone)}>{infos.telephone}</a></li>}
+        {infos.instagram && <li><span class="etiquette">Instagram</span> <a href={infos.instagram}>@{infos.instagram.replace(/\/$/, '').split('/').pop()}</a></li>}
+        <li><span class="etiquette">Courrier</span> {infos.nom}, {infos.siege}</li>
+      </ul>
+      {infos.facebook && (
+        <p class="note">Nos rendez-vous sont aussi relayés par la <a href={infos.facebook}>page Facebook de la commune</a>.</p>
+      )}
+    </section>
+  </main>
+
+  <footer class="pied">
+    <Vagues />
+    <p>{infos.nom} · association loi 1901 déclarée le {dateLongue(infos.date_declaration).replace(/^\S+ /, '')} · RNA {infos.rna}</p>
+    <p>Siège : {infos.siege}</p>
+    <p><a href={withBase('/mentions-legales/')}>Mentions légales</a></p>
+  </footer>
+
+  <script>
+    // Copy-to-clipboard for the IBAN (shown only when the API exists).
+    document.querySelectorAll<HTMLButtonElement>('button[data-copie]').forEach((b) => {
+      const cible = document.getElementById(b.dataset.copie ?? '');
+      if (!cible || !navigator.clipboard) return;
+      b.hidden = false;
+      b.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText((cible.textContent ?? '').replace(/\s+/g, ''));
+          b.textContent = 'IBAN copié';
+        } catch {
+          b.textContent = 'Copie impossible, sélectionnez le texte';
+        }
+      });
+    });
+
+    // Reveal-on-scroll. IntersectionObserver works everywhere, including inside
+    // embedded previews where the page itself does not scroll.
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!calm && 'IntersectionObserver' in window) {
+      document.documentElement.classList.add('anime');
+      const io = new IntersectionObserver((entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) { e.target.classList.add('vu'); io.unobserve(e.target); }
+        }
+      }, { threshold: 0.2 });
+      document.querySelectorAll('.bandeau, main h2, .activite, .rdv, .lieux li, .encadre, .virement, .tampon, .merci, .carte-postale')
+        .forEach((el) => io.observe(el));
+    }
+
+    // Hide events whose date has passed since the last site build.
+    const today = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Paris' });
+    const items = document.querySelectorAll<HTMLElement>('.rdv[data-date]');
+    let visible = 0;
+    items.forEach((li) => {
+      if ((li.dataset.date ?? '') < today) li.hidden = true;
+      else visible++;
+    });
+    if (items.length && !visible) {
+      document.querySelector('.agenda-vide')?.removeAttribute('hidden');
+    }
+  </script>
+</Base>

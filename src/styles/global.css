@@ -1,0 +1,348 @@
+/* Vitality Asso: printed seaside-programme look, readability first. */
+
+:root {
+  --papier: #f3ead7;
+  --papier-fonce: #e8dcc0;
+  --encre: #1f2a33;
+  --encre-douce: #4a4f52;
+  --bleu: #1d6670;
+  --rouge: #a0471c;
+  --filet: #c9b48a;
+  --carte: #fbf6ea;
+
+  --titre: 'Old Standard TT', 'Times New Roman', serif;
+  --texte: 'Source Serif 4 Variable', Georgia, 'Times New Roman', serif;
+
+  --mesure: 40rem;
+  color-scheme: light;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  font-size: 118.75%; /* 19px: comfortable for every age */
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+body {
+  margin: 0;
+  background: var(--papier);
+  color: var(--encre);
+  font-family: var(--texte);
+  font-optical-sizing: auto;
+  line-height: 1.6;
+  text-rendering: optimizeLegibility;
+  hanging-punctuation: first;
+}
+
+body > header, main, body > footer {
+  width: min(100% - 2.5rem, var(--mesure));
+  margin-inline: auto;
+}
+
+h1, h2, h3, h4 { font-family: var(--titre); font-weight: 700; line-height: 1.2; text-wrap: balance; }
+p { margin: 0 0 1em; text-wrap: pretty; }
+
+a { color: var(--bleu); text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+a:hover { color: var(--rouge); text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--rouge); outline-offset: 3px; border-radius: 2px; }
+
+.sr {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
+}
+.evitement {
+  position: absolute; left: 1rem; top: -4rem; padding: .5rem 1rem;
+  background: var(--encre); color: var(--papier); z-index: 1;
+}
+.evitement:focus { top: 1rem; }
+
+/* ---------- Masthead ---------- */
+.entete {
+  text-align: center;
+  padding-block: 2.5rem 1.5rem;
+  border-bottom: 3px double var(--encre);
+}
+.entete::before {
+  content: ''; display: block; border-top: 3px double var(--encre);
+  margin-bottom: 1.5rem;
+}
+.surtitre {
+  font-family: var(--titre);
+  font-variant: small-caps;
+  letter-spacing: .14em;
+  font-size: .95rem;
+  margin: 0;
+}
+.titre {
+  font-size: clamp(2.6rem, 11vw, 4.6rem);
+  letter-spacing: .02em;
+  margin: .2em 0 .1em;
+  color: var(--encre);
+}
+.accroche {
+  font-family: var(--titre);
+  font-style: italic;
+  font-size: 1.25rem;
+  margin: 0 0 .75rem;
+  color: var(--encre-douce);
+}
+.saison { font-variant: small-caps; letter-spacing: .08em; margin: .5rem 0 1.25rem; }
+.saison strong { color: var(--rouge); font-weight: 600; white-space: nowrap; }
+
+.sommaire {
+  list-style: none; margin: 0; padding: .6rem 0 0;
+  border-top: 1px solid var(--filet);
+  display: flex; flex-wrap: wrap; justify-content: center; gap: .25rem 0;
+  font-family: var(--titre); font-variant: small-caps; letter-spacing: .06em;
+}
+.sommaire li + li::before { content: '·'; margin-inline: .6rem; color: var(--filet); }
+@media (max-width: 34rem) {
+  .sommaire { gap: .2rem 1.1rem; }
+  .sommaire li + li::before { content: none; }
+}
+.sommaire a { color: var(--encre); text-decoration: none; padding: .3rem .1rem; }
+.sommaire a:hover { color: var(--rouge); text-decoration: underline; }
+
+/* ---------- Ornaments ---------- */
+.vagues {
+  display: block; width: 8rem; height: auto; margin: .5rem auto;
+  fill: none; stroke: var(--bleu); stroke-width: 1.6; stroke-linecap: round;
+}
+.separateur { margin-block: 2rem .5rem; }
+
+/* ---------- Sections ---------- */
+main > section { padding-top: 1rem; scroll-margin-top: 1rem; }
+
+h2 {
+  font-size: 1.6rem;
+  text-align: center;
+  font-variant: small-caps;
+  letter-spacing: .08em;
+  margin: 1.5rem 0 1.5rem;
+  display: flex; align-items: center; gap: 1rem;
+}
+h2::before, h2::after { content: ''; flex: 1; border-top: 1px solid var(--encre); }
+
+.intro { display: flex; gap: 1.5rem; align-items: flex-start; padding-top: 2rem; }
+.lettrine { font-size: 1.1rem; margin: 0; }
+.lettrine::first-letter {
+  float: left; font-family: var(--titre); font-weight: 700;
+  font-size: 3.6em; line-height: .8; margin: .08em .1em 0 0; color: var(--rouge);
+}
+.tampon {
+  flex: none; width: 6.5rem; aspect-ratio: 1; margin: 0;
+  border: 2px solid var(--rouge); border-radius: 50%;
+  outline: 1px solid var(--rouge); outline-offset: -7px;
+  color: var(--rouge); transform: rotate(-9deg);
+  display: grid; place-content: center; text-align: center;
+  font-family: var(--titre); font-variant: small-caps; font-size: .72rem;
+  line-height: 1.15; letter-spacing: .06em; opacity: .85;
+}
+.tampon b { font-size: 1.35rem; letter-spacing: .04em; }
+@media (max-width: 34rem) { .tampon { display: none; } }
+
+/* ---------- Illustration band ---------- */
+.bandeau {
+  margin: 2rem 0 0; padding: 8px; background: var(--carte);
+  border: 1.5px solid var(--encre);
+}
+.affiche { display: block; width: 100%; height: auto; }
+
+/* ---------- Programme (menu-style leaders) ---------- */
+.famille { margin-bottom: 2rem; }
+.famille-titre {
+  font-size: 1.05rem; font-style: italic; font-weight: 400;
+  color: var(--bleu); margin: 0 0 1rem; text-align: center;
+}
+.programme { list-style: none; margin: 0; padding: 0; }
+.activite { display: flow-root; padding-block: 1rem; border-bottom: 1px dashed var(--filet); }
+.activite:last-child { border-bottom: 0; }
+.ligne {
+  display: flex; align-items: baseline; gap: .4rem;
+  font-size: 1.25rem; margin: 0 0 .4rem;
+}
+.ligne .nom { font-variant: small-caps; letter-spacing: .03em; }
+.ligne .points {
+  flex: 1; min-width: 1.5rem;
+  border-bottom: 2px dotted var(--encre-douce); transform: translateY(-.25em);
+}
+.ligne .quand {
+  font-family: var(--texte); font-weight: 500; font-size: 1rem;
+  font-style: italic; color: var(--rouge); text-align: right;
+}
+@media (max-width: 30rem) {
+  .ligne { flex-wrap: wrap; }
+  .ligne .points { display: none; }
+  .ligne .quand { flex-basis: 100%; text-align: left; }
+}
+.resume { margin-bottom: .4rem; }
+.detail { color: var(--encre-douce); }
+.detail p { margin-bottom: .5em; }
+.photo {
+  float: right; width: 38%; max-width: 13rem; aspect-ratio: 4 / 3; object-fit: cover;
+  margin: .3rem 0 .6rem 1rem;
+  border: 6px solid var(--carte); box-shadow: 0 1px 3px rgb(31 42 51 / .25);
+  filter: sepia(.25) saturate(.85);
+}
+.medaillon { float: right; width: 7.5rem; height: auto; margin: .2rem 0 .6rem 1.25rem; }
+@media (max-width: 30rem) { .medaillon { width: 5.5rem; } }
+.fiche {
+  display: grid; grid-template-columns: 6.5rem 1fr; gap: .1rem 1rem;
+  margin: .5rem 0 0; font-size: .95rem; clear: both;
+}
+.fiche dt { font-variant: small-caps; letter-spacing: .05em; color: var(--encre-douce); }
+.fiche dd { margin: 0; }
+
+/* ---------- Agenda ---------- */
+.agenda { list-style: none; padding: 0; margin: 0; }
+.rdv {
+  display: grid; grid-template-columns: 4.5rem 1fr; gap: 1.25rem;
+  padding-block: 1rem; border-bottom: 1px dashed var(--filet);
+}
+.rdv h3 { margin: 0 0 .2rem; font-size: 1.2rem; }
+.rdv p { margin-bottom: .3rem; }
+.calendrier {
+  display: grid; text-align: center; align-self: start;
+  border: 1.5px solid var(--encre); background: var(--carte);
+}
+.calendrier .j { font-family: var(--titre); font-weight: 700; font-size: 1.9rem; line-height: 1.1; padding-top: .2rem; }
+.calendrier .m {
+  background: var(--encre); color: var(--papier);
+  font-variant: small-caps; letter-spacing: .1em; font-size: .9rem;
+}
+.quand-ou { color: var(--encre-douce); }
+.capitale { display: inline-block; }
+.capitale::first-letter { text-transform: uppercase; }
+.agenda-vide { text-align: center; font-style: italic; }
+
+/* ---------- Lieux ---------- */
+.lieux {
+  list-style: none; padding: 0; margin: 0;
+  display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+}
+.lieux li { border-top: 2px solid var(--encre); padding-top: .6rem; }
+.lieux h3 { font-size: 1.1rem; margin: 0 0 .3rem; }
+.lieux p { margin-bottom: .3rem; }
+.note { font-size: .95rem; color: var(--encre-douce); font-style: italic; }
+
+/* ---------- Gallery: postcards ---------- */
+.galerie {
+  list-style: none; padding: 0; margin: 0;
+  display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+}
+.carte-postale {
+  margin: 0; padding: 8px 8px 0; background: var(--carte);
+  box-shadow: 0 1px 4px rgb(31 42 51 / .25);
+}
+.galerie li:nth-child(odd) .carte-postale { transform: rotate(-1.2deg); }
+.galerie li:nth-child(even) .carte-postale { transform: rotate(1deg); }
+.carte-postale img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; filter: sepia(.15); }
+.carte-postale figcaption { font-style: italic; font-size: .9rem; text-align: center; padding: .4rem 0 .5rem; }
+
+/* ---------- Adhésion / contact ---------- */
+.encadre {
+  margin-top: 2.5rem; padding: .25rem 1.5rem 1rem;
+  border: 1.5px solid var(--encre); background: var(--carte);
+  outline: 1px solid var(--encre); outline-offset: -6px;
+}
+.encadre h2 { margin-top: 1rem; }
+.contact { list-style: none; padding: 0; margin: 0 0 1rem; }
+.contact li { padding-block: .35rem; border-bottom: 1px dashed var(--filet); }
+.etiquette {
+  display: inline-block; min-width: 7rem;
+  font-variant: small-caps; letter-spacing: .05em; color: var(--encre-douce);
+}
+
+/* ---------- Donation ---------- */
+.virement {
+  text-align: center; margin: 1.5rem auto 1rem; padding: 1.25rem 1rem;
+  max-width: 36rem; background: var(--carte); text-wrap: balance;
+  border: 1.5px solid var(--encre);
+  outline: 1px solid var(--encre); outline-offset: -6px;
+}
+.virement p { margin-bottom: .3rem; }
+.iban {
+  font-family: var(--titre); font-weight: 700; font-size: clamp(.95rem, 4vw, 1.35rem);
+  letter-spacing: .03em; font-variant-numeric: lining-nums tabular-nums; color: var(--encre);
+  user-select: all;
+}
+.iban span { white-space: nowrap; }
+.bic, .virement-titulaire { font-size: .95rem; color: var(--encre-douce); }
+.copier {
+  margin-top: .6rem; min-height: 44px; padding: .4rem 1.1rem;
+  font: inherit; font-size: .95rem; cursor: pointer;
+  color: var(--papier); background: var(--encre); border: 0; border-radius: 0;
+  font-family: var(--titre); font-variant: small-caps; letter-spacing: .06em;
+}
+.copier:hover { background: var(--bleu); }
+.merci {
+  text-align: center; font-family: var(--titre); font-style: italic;
+  font-size: 1.6rem; color: var(--rouge); margin: .5rem 0 0;
+}
+
+/* ---------- Footer ---------- */
+.pied {
+  margin-top: 3rem; padding-block: 1rem 2.5rem;
+  border-top: 3px double var(--encre);
+  text-align: center; font-size: .9rem; color: var(--encre-douce);
+}
+.pied p { margin-bottom: .3rem; }
+
+/* ---------- Motion ----------
+   Elements animate once when they enter the screen (class .vu, set by a few
+   lines of script). Without script, in print, or with reduced motion: static. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  /* Poster: sunrise, boat crossing, drifting clouds. Plays when visible. */
+  .anime .a-soleil { transform: translateY(70px); transition: transform 5s cubic-bezier(.2, .7, .2, 1); }
+  .anime .vu .a-soleil { transform: none; }
+  .anime .a-oiseaux { opacity: 0; transform: translate(-50px, 24px); transition: transform 6s ease-out, opacity 2s; }
+  .anime .vu .a-oiseaux { opacity: 1; transform: none; }
+  .anime .a-marcheurs { transform: translateX(-90px); transition: transform 9s linear; }
+  .anime .vu .a-marcheurs { transform: none; }
+  .anime .vu .a-voilier { animation: traversee 26s ease-in-out infinite alternate; }
+  .anime .vu .a-nuages { animation: derive 40s ease-in-out infinite alternate; }
+  .anime .vu .a-vagues { animation: houle 5s ease-in-out infinite alternate; }
+  @keyframes traversee { from { transform: translateX(-150px); } to { transform: translateX(190px); } }
+  @keyframes derive { from { transform: translateX(-40px); } to { transform: translateX(60px); } }
+  @keyframes houle { from { transform: translateX(-10px); } to { transform: translateX(10px); } }
+
+  /* Section titles: the rules draw outward. */
+  .anime main h2::before, .anime main h2::after { transform: scaleX(0); transition: transform .9s ease-out; }
+  .anime main h2::before { transform-origin: right; }
+  .anime main h2::after { transform-origin: left; }
+  .anime main h2.vu::before, .anime main h2.vu::after { transform: none; }
+
+  /* Rows settle in. */
+  .anime :is(.activite, .rdv, .lieux li, .encadre, .virement, .carte-postale) {
+    opacity: 0; translate: 0 20px; transition: opacity .7s ease-out, translate .7s ease-out;
+  }
+  .anime :is(.activite, .rdv, .lieux li, .encadre, .virement, .carte-postale).vu { opacity: 1; translate: none; }
+  .anime .lieux li:nth-child(2) { transition-delay: .12s; }
+  .anime .lieux li:nth-child(3) { transition-delay: .24s; }
+
+  .anime .medaillon { rotate: -16deg; scale: .78; transition: rotate .9s cubic-bezier(.2, 1.3, .4, 1) .15s, scale .9s cubic-bezier(.2, 1.3, .4, 1) .15s; }
+  .anime .vu .medaillon { rotate: none; scale: 1; }
+
+  /* The rubber stamp lands on the paper. */
+  .anime .tampon { opacity: 0; scale: 1.8; transition: opacity .25s ease-in .5s, scale .35s cubic-bezier(.3, 1.6, .5, 1) .5s; }
+  .anime .tampon.vu { opacity: .85; scale: 1; }
+
+  .anime .merci { opacity: 0; letter-spacing: .35em; transition: opacity 1s, letter-spacing 1.2s ease-out; }
+  .anime .merci.vu { opacity: 1; letter-spacing: normal; }
+}
+
+/* ---------- Simple text pages ---------- */
+.page h1 { font-size: 2rem; text-align: center; margin-top: 2rem; }
+.page h2 { font-size: 1.25rem; }
+
+/* ---------- Print: the programme fits on paper for the town hall board ---------- */
+@media print {
+  html { font-size: 11pt; }
+  body { background: #fff; }
+  .sommaire, .evitement, .separateur, .tampon, .photo, .bandeau, .medaillon, .copier { display: none !important; }
+  a { color: inherit; text-decoration: none; }
+  .activite, .rdv, .lieux li { break-inside: avoid; }
+}

@@ -1,0 +1,65 @@
+---
+import '@fontsource/old-standard-tt/latin-400.css';
+import '@fontsource/old-standard-tt/latin-400-italic.css';
+import '@fontsource/old-standard-tt/latin-700.css';
+import '@fontsource-variable/source-serif-4/opsz.css';
+import '@fontsource-variable/source-serif-4/opsz-italic.css';
+import '../styles/global.css';
+import { getEntry } from 'astro:content';
+import { withBase } from '../lib/format';
+
+interface Props {
+  title?: string;
+  description?: string;
+  noindex?: boolean;
+}
+
+const infos = (await getEntry('infos', 'association'))!.data;
+const { title, description = `${infos.nom} : ${infos.accroche.toLowerCase()}. Relaxation, Qi Gong, Tai Chi, randonnée et sorties nautiques.`, noindex = false } = Astro.props;
+const fullTitle = title ? `${title} · ${infos.nom}` : `${infos.nom} · ${infos.accroche}`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'SportsOrganization',
+  name: infos.nom,
+  description: infos.presentation,
+  url: new URL(withBase('/'), Astro.site).href,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: infos.siege.split(',')[0],
+    postalCode: '14113',
+    addressLocality: 'Villerville',
+    addressRegion: 'Normandie',
+    addressCountry: 'FR',
+  },
+  ...(infos.email && { email: infos.email }),
+  ...(infos.telephone && { telephone: infos.telephone }),
+  sameAs: [infos.instagram].filter(Boolean),
+};
+---
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta name="theme-color" content="#f3ead7" />
+    <link rel="icon" href={withBase('/favicon.svg')} type="image/svg+xml" />
+    <link rel="sitemap" href={withBase('/sitemap-index.xml')} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL(withBase('/og.png'), Astro.site)} />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body>
+    <a class="evitement" href="#contenu">Aller au contenu</a>
+    <slot />
+  </body>
+</html>

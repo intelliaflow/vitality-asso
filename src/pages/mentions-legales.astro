@@ -1,0 +1,48 @@
+---
+import { getEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { withBase } from '../lib/format';
+
+const infos = (await getEntry('infos', 'association'))!.data;
+---
+<Base title="Mentions légales" description={`Mentions légales du site de ${infos.nom}.`}>
+  <header class="entete">
+    <p class="surtitre"><a href={withBase('/')}>{infos.nom}</a></p>
+  </header>
+  <main id="contenu" class="page">
+    <h1>Mentions légales</h1>
+
+    <h2><span>Éditeur</span></h2>
+    <p>
+      {infos.nom}, association loi 1901 déclarée en préfecture du Calvados, RNA {infos.rna}.<br />
+      Siège : {infos.siege}.<br />
+      {infos.email && <>Contact : <a href={`mailto:${infos.email}`}>{infos.email}</a><br /></>}
+      {infos.directeur_publication && <>Directeur ou directrice de la publication : {infos.directeur_publication}.</>}
+    </p>
+
+    <h2><span>Hébergement</span></h2>
+    <p>
+      GitHub Pages, service de GitHub, Inc., 88 Colin P. Kelly Jr. Street,
+      San Francisco, CA 94107, États-Unis.
+    </p>
+
+    <h2><span>Données personnelles</span></h2>
+    <p>
+      Ce site ne dépose aucun cookie, n'utilise aucun outil de mesure d'audience et ne
+      collecte aucune donnée personnelle. Les polices de caractères sont hébergées sur le
+      site lui-même : aucune requête n'est envoyée à un service tiers lors de la visite.
+    </p>
+    <p>
+      Les liens vers Instagram, Facebook ou OpenStreetMap mènent à des services externes
+      qui appliquent leur propre politique de confidentialité.
+    </p>
+
+    <h2><span>Photos</span></h2>
+    <p>
+      Les photos publiées sur ce site appartiennent à l'association ou à leurs auteurs.
+      Si vous apparaissez sur une photo et souhaitez son retrait, écrivez-nous.
+    </p>
+
+    <p><a href={withBase('/')}>Retour à l'accueil</a></p>
+  </main>
+</Base>

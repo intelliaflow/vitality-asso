@@ -1,0 +1,20 @@
+{
+  "name": "vitality-asso",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Site web de l'association Vitality Asso (Villerville, Calvados)",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check"
+  },
+  "engines": { "node": ">=22.12" },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.8",
+    "@fontsource-variable/source-serif-4": "^5.3.2",
+    "@fontsource/old-standard-tt": "^5.3.1",
+    "astro": "^7.5.2"
+  }
+}

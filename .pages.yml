@@ -92,5 +92,6 @@ content:
       - { name: lieu, label: Lieu, type: string }
       - { name: resume, label: Description courte, type: text }
       - { name: affiche, label: Affiche ou photo (facultatif), type: image }
+      - { name: a_confirmer, label: Date à confirmer, type: boolean, default: false, description: "Affiche « Date à confirmer ». Décochez dès que la date est sûre" }
       - { name: annule, label: Annulé (météo, imprévu…), type: boolean, default: false, description: "Affiche un tampon « Annulé » sans supprimer le rendez-vous" }
       - { name: publie, label: Publié sur le site, type: boolean, default: true }

@@ -74,6 +74,7 @@ const rendezVous = defineCollection({
     resume: optional,
     affiche: optional,
     annule: z.boolean().default(false),
+    a_confirmer: z.boolean().default(false),
     publie: z.boolean().default(true),
   }),
 });

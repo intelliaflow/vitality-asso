@@ -101,13 +101,14 @@ const osm = (q: string) => `https://www.openstreetmap.org/search?query=${encodeU
       {rendezVous.length > 0 ? (
         <ol class="agenda" role="list">
           {rendezVous.map(({ data }) => (
-            <li class:list={['rdv', { annule: data.annule }]} data-date={isoJour(data.date)}>
+            <li class:list={['rdv', { annule: data.annule, provisoire: data.a_confirmer && !data.annule }]} data-date={isoJour(data.date)}>
               <time class="calendrier" datetime={isoJour(data.date)}>
                 <span class="j">{jour(data.date)}</span>
                 <span class="m">{mois(data.date)}</span>
               </time>
               <div>
                 <h3>{data.titre}{data.annule && <span class="annule-tampon"> Annulé</span>}</h3>
+                {data.a_confirmer && !data.annule && <p class="a-confirmer">Date à confirmer</p>}
                 <p class="quand-ou">
                   <span class="capitale">{dateLongue(data.date)}</span>
                   {data.heure && <>, {data.heure}</>}

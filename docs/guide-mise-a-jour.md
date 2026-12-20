@@ -54,6 +54,14 @@ Un champ laissé vide n’apparaît pas sur le site. Par exemple, sans télépho
 
 Ne le supprimez pas : les personnes qui viennent vérifier voient ainsi clairement qu’il n’a pas lieu.
 
+### Confirmer une date provisoire
+
+Une date pas encore sûre peut être publiée avec la case **Date à confirmer** cochée : le site affiche « Date à confirmer » sous le titre. C’est le cas aujourd’hui des ateliers de Tai Chi de janvier et février.
+
+1. **Rendez-vous**, puis cliquez sur le rendez-vous.
+2. Date retenue : décochez **Date à confirmer**. Date abandonnée : décochez **Publié sur le site**.
+3. **Save**.
+
 ### Changer l’horaire ou le tarif d’une activité
 
 1. **Activités**, puis cliquez sur l’activité.

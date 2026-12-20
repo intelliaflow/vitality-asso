@@ -232,6 +232,12 @@ h2::before, h2::after { content: ''; flex: 1; border-top: 1px solid var(--encre)
   font-family: var(--titre); font-variant: small-caps; letter-spacing: .08em; font-size: .95rem;
   text-decoration: none;
 }
+.rdv.provisoire .calendrier { border-style: dashed; }
+.a-confirmer {
+  display: inline-block; margin: 0 0 .3rem; padding: 0 .5rem;
+  border: 1px dashed var(--bleu); color: var(--bleu);
+  font-family: var(--titre); font-variant: small-caps; letter-spacing: .06em; font-size: .9rem;
+}
 .capitale { display: inline-block; }
 .capitale::first-letter { text-transform: uppercase; }
 .agenda-vide { text-align: center; font-style: italic; }

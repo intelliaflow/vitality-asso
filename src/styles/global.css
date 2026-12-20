@@ -101,9 +101,9 @@ a:hover { color: var(--rouge); text-decoration-thickness: 2px; }
 .sommaire {
   list-style: none; margin: 0; padding: .45rem 0;
   display: flex; flex-wrap: wrap; justify-content: center; gap: .25rem 0;
-  font-family: var(--titre); font-variant: small-caps; letter-spacing: .06em;
+  font-family: var(--titre); font-variant: small-caps; letter-spacing: .04em; font-size: .95rem;
 }
-.sommaire li + li::before { content: '·'; margin-inline: .6rem; color: var(--filet); }
+.sommaire li + li::before { content: '·'; margin-inline: .45rem; color: var(--filet); }
 .sommaire a[aria-current] { color: var(--rouge); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .3em; }
 @media (max-width: 34rem) {
   /* One scrollable line on phones so the bar stays thin. */
@@ -240,7 +240,7 @@ h2::before, h2::after { content: ''; flex: 1; border-top: 1px solid var(--encre)
 /* ---------- Lieux ---------- */
 .lieux {
   list-style: none; padding: 0; margin: 0;
-  display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
 }
 .lieux li { border-top: 2px solid var(--encre); padding-top: .6rem; }
 .lieux h3 { font-size: 1.1rem; margin: 0 0 .3rem; }
@@ -357,6 +357,7 @@ h2::before, h2::after { content: ''; flex: 1; border-top: 1px solid var(--encre)
   text-align: center; font-size: 1.05rem; color: var(--bleu); padding-top: .3rem;
 }
 .mer-carte svg { display: block; width: 100%; height: auto; overflow: visible; }
+.mer-titre small { font-size: .8em; color: var(--encre-douce); font-variant: normal; letter-spacing: 0; font-style: italic; }
 .mer-legende { font-size: .92rem; margin: .4rem 0 .5rem; text-align: center; }
 .mer-legende strong { color: var(--rouge); font-weight: 600; }
 .mer-note { font-size: .78rem; color: var(--encre-douce); margin-top: .8rem; text-align: center; }

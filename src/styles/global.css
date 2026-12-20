@@ -238,6 +238,30 @@ h2::before, h2::after { content: ''; flex: 1; border-top: 1px solid var(--encre)
 .lieux p { margin-bottom: .3rem; }
 .note { font-size: .95rem; color: var(--encre-douce); font-style: italic; }
 
+/* ---------- Flyer viewer ---------- */
+.visionneuse {
+  padding: 0; border: 1.5px solid var(--encre); background: var(--carte);
+  outline: 1px solid var(--encre); outline-offset: -6px;
+  width: fit-content; max-width: calc(100vw - 2rem); max-height: calc(100dvh - 2rem);
+}
+.visionneuse::backdrop { background: rgb(31 42 51 / .75); }
+.visionneuse-tete {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  padding: .7rem 1rem .5rem; border-bottom: 1px solid var(--filet);
+  position: sticky; top: 0; background: var(--carte);
+}
+.visionneuse-tete p { margin: 0; font-family: var(--titre); font-weight: 700; }
+.visionneuse img {
+  display: block; margin: 0 auto; padding: .8rem;
+  max-width: 100%; max-height: calc(100dvh - 7rem); width: auto; height: auto; object-fit: contain;
+}
+.fermer {
+  min-height: 44px; padding: .3rem 1rem; cursor: pointer; border: 0;
+  font: inherit; font-family: var(--titre); font-variant: small-caps; letter-spacing: .06em;
+  color: var(--papier); background: var(--encre);
+}
+.fermer:hover { background: var(--bleu); }
+
 /* ---------- Gallery: postcards ---------- */
 .galerie {
   list-style: none; padding: 0; margin: 0;

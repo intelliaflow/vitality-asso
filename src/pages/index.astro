@@ -110,7 +110,7 @@ const osm = (q: string) => `https://www.openstreetmap.org/search?query=${encodeU
                   {data.lieu && <> · {data.lieu}</>}
                 </p>
                 {data.resume && <p>{data.resume}</p>}
-                {data.affiche && <p><a href={withBase(data.affiche)}>Voir l’affiche<span class="sr"> : {data.titre}</span></a></p>}
+                {data.affiche && <p><a class="voir-affiche" href={withBase(data.affiche)} data-titre={data.titre}>Voir l’affiche<span class="sr"> : {data.titre}</span></a></p>}
               </div>
             </li>
           ))}
@@ -188,6 +188,14 @@ const osm = (q: string) => `https://www.openstreetmap.org/search?query=${encodeU
     </section>
   </main>
 
+  <dialog class="visionneuse" aria-labelledby="visionneuse-titre">
+    <div class="visionneuse-tete">
+      <p id="visionneuse-titre"></p>
+      <button type="button" class="fermer" autofocus>Fermer</button>
+    </div>
+    <img alt="" />
+  </dialog>
+
   <footer class="pied">
     <Vagues />
     <p>{infos.nom} · association loi 1901 déclarée le {dateLongue(infos.date_declaration).replace(/^\S+ /, '')} · RNA {infos.rna}</p>
@@ -223,6 +231,25 @@ const osm = (q: string) => `https://www.openstreetmap.org/search?query=${encodeU
       }, { threshold: 0.2 });
       document.querySelectorAll('.bandeau, main h2, .activite, .rdv, .lieux li, .encadre, .virement, .tampon, .merci, .carte-postale')
         .forEach((el) => io.observe(el));
+    }
+
+    // Flyers open over the page; Escape, the button or a click outside closes them.
+    // Without script the link simply opens the image.
+    const vis = document.querySelector<HTMLDialogElement>('.visionneuse');
+    if (vis && typeof vis.showModal === 'function') {
+      const img = vis.querySelector('img')!;
+      const titre = vis.querySelector('#visionneuse-titre')!;
+      document.querySelectorAll<HTMLAnchorElement>('a.voir-affiche').forEach((a) => {
+        a.addEventListener('click', (ev) => {
+          ev.preventDefault();
+          img.src = a.href;
+          img.alt = `Affiche : ${a.dataset.titre ?? ''}`;
+          titre.textContent = a.dataset.titre ?? '';
+          vis.showModal();
+        });
+      });
+      vis.querySelector('.fermer')!.addEventListener('click', () => vis.close());
+      vis.addEventListener('click', (ev) => { if (ev.target === vis) vis.close(); });
     }
 
     // Highlight the menu entry of the section being read.

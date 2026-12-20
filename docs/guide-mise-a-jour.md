@@ -24,15 +24,16 @@ La première fois, vous recevez une invitation par e-mail. Ensuite, la connexion
 
 Astuce : ajoutez la page à vos favoris, ou sur l’écran d’accueil de votre téléphone, pour la retrouver en un geste.
 
-## Les trois rubriques
+## Les quatre rubriques
 
-Le menu de gauche contient trois rubriques. Chacune correspond à une partie du site.
+Le menu de gauche contient quatre rubriques. Chacune correspond à une partie du site.
 
 | Rubrique | Ce que vous y changez | À quelle fréquence |
 | --- | --- | --- |
 | Rendez-vous | Les dates à venir : ateliers, balades, sorties, nettoyages | À chaque nouvelle date |
 | Activités | Une fiche par activité : horaire, lieu, animateur, tarif, photo | Quand un horaire ou un tarif change |
 | Infos de l’association | Présentation, saison, téléphone, WhatsApp, cotisation, lieux, IBAN, photos « En images » | Une ou deux fois par an |
+| Partenaires | Ceux qui aident l’association : nom, une phrase sur ce qu’ils apportent, lien, logo | À chaque nouveau partenaire |
 
 Un champ laissé vide n’apparaît pas sur le site. Par exemple, sans téléphone, la ligne « Téléphone » disparaît.
 
@@ -79,6 +80,15 @@ Décochez **Publié sur le site**, puis **Save**. Recochez la case pour la faire
 1. **Infos de l’association**.
 2. Modifiez le champ voulu.
 3. **Save**.
+
+### Ajouter un partenaire
+
+1. **Partenaires**, puis le bouton **Add** ou **New** (« Ajouter »).
+2. Remplissez le **Nom du partenaire** et une phrase dans **Ce qu’il apporte**, par exemple « Prête la salle pour les ateliers du mardi ».
+3. Facultatif : son site ou sa page Facebook, et son logo. Le logo s’affiche en petit et en noir et blanc, pour rester dans le style du site.
+4. **Save**.
+
+Les partenaires apparaissent dans la rubrique « Ils nous accompagnent », au-dessus des contacts. Demandez toujours son accord au partenaire avant de publier son nom et son logo.
 
 ## Photos : règles simples
 

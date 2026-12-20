@@ -25,6 +25,7 @@ Une seule page, organisée comme un programme de saison imprimé, avec un menu t
 | Lieux | Espace Patrick Grainville, Salle des maquettes, esplanade du Club Nautique, Parc des Graves, avec lien vers la carte |
 | Adhérer | Comment rejoindre l’association |
 | Soutenir | Appel aux dons avec l’IBAN et un bouton « Copier » |
+| Ils nous accompagnent | Les partenaires de l’asso, présentés comme les remerciements d’un programme imprimé : nom, ce qu’ils apportent, lien, logo en noir et blanc. Pas de bannière publicitaire |
 | Nous contacter | Téléphone, Instagram, adresse, et le groupe WhatsApp dès que le lien est fourni |
 | Pied de page | Numéro RNA, siège, mentions légales obligatoires |
 

@@ -118,7 +118,7 @@ const osm = (q: string) => `https://www.openstreetmap.org/search?query=${encodeU
       ) : null}
       <p class="agenda-vide" hidden={rendezVous.length > 0}>
         Pas de date annoncée pour le moment. Les prochaines séances et sorties sont publiées
-        {infos.instagram ? <> sur <a href={infos.instagram}>notre Instagram</a></> : ' ici'} dès qu'elles sont fixées.
+        {infos.whatsapp ? <> sur <a href={infos.whatsapp}>notre groupe WhatsApp</a></> : infos.instagram ? <> sur <a href={infos.instagram}>notre Instagram</a></> : ' ici'} dès qu’elles sont fixées.
       </p>
     </section>
 
@@ -176,9 +176,16 @@ const osm = (q: string) => `https://www.openstreetmap.org/search?query=${encodeU
 
     <section id="contact" aria-labelledby="t-contact">
       <h2 id="t-contact"><span>Nous écrire</span></h2>
+      {infos.whatsapp && (
+        <div class="encadre whatsapp">
+          <p><strong>Toute la vie de l’asso passe par notre groupe WhatsApp</strong> : horaires du jour, sorties annulées pour cause de météo, covoiturage, photos.</p>
+          <p><a class="bouton" href={infos.whatsapp}>Rejoindre le groupe WhatsApp</a></p>
+        </div>
+      )}
       <ul class="contact" role="list">
         {infos.email && <li><span class="etiquette">Courriel</span> <a href={`mailto:${infos.email}`}>{infos.email}</a></li>}
         {infos.telephone && <li><span class="etiquette">Téléphone</span> <a href={telHref(infos.telephone)}>{infos.telephone}</a></li>}
+        {infos.whatsapp && <li><span class="etiquette">WhatsApp</span> <a href={infos.whatsapp}>Groupe Vitality.asso - Villerville</a></li>}
         {infos.instagram && <li><span class="etiquette">Instagram</span> <a href={infos.instagram}>@{infos.instagram.replace(/\/$/, '').split('/').pop()}</a></li>}
         <li><span class="etiquette">Courrier</span> {infos.nom}, {infos.siege}</li>
       </ul>

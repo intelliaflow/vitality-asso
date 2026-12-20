@@ -20,6 +20,7 @@ content:
       - { name: siege, label: Adresse du siège, type: string, required: true }
       - { name: email, label: Adresse e-mail de contact, type: string, description: "Laisser vide pour ne pas l'afficher" }
       - { name: telephone, label: Téléphone, type: string, description: "Laisser vide pour ne pas l'afficher" }
+      - { name: whatsapp, label: Lien d'invitation au groupe WhatsApp, type: string, description: "Lien chat.whatsapp.com/… Laisser vide pour masquer" }
       - { name: instagram, label: Lien Instagram, type: string }
       - { name: facebook, label: Lien Facebook, type: string }
       - { name: adhesion, label: Texte « Adhérer », type: text, required: true, description: "Montant de la cotisation, période, comment s'inscrire" }

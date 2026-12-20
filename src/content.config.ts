@@ -20,6 +20,7 @@ const infos = defineCollection({
     siege: z.string(),
     email: optional,
     telephone: optional,
+    whatsapp: optional,
     instagram: optional,
     facebook: optional,
     adhesion: z.string(),

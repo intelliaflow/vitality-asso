@@ -317,6 +317,15 @@ h2::before, h2::after { content: ''; flex: 1; border-top: 1px solid var(--encre)
   font-size: 1.6rem; color: var(--rouge); margin: .5rem 0 0;
 }
 
+/* WhatsApp call to action, same box family as the others. */
+.whatsapp { margin: 0 0 1.5rem; padding-top: 1rem; text-align: center; }
+.bouton {
+  display: inline-block; min-height: 44px; padding: .55rem 1.2rem;
+  color: var(--papier); background: var(--encre); text-decoration: none;
+  font-family: var(--titre); font-variant: small-caps; letter-spacing: .06em;
+}
+.bouton:hover { color: var(--papier); background: var(--bleu); }
+
 /* ---------- Footer ---------- */
 .pied {
   margin-top: 3rem; padding-block: 1rem 2.5rem;

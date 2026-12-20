@@ -29,6 +29,7 @@ src/styles/global.css           # toute la charte graphique
 
 ```bash
 npm ci
+npm run mer      # facultatif : prévisions marée/météo dans public/mer.json
 npm run dev      # http://localhost:4321
 npm run build    # sortie dans dist/
 ```
@@ -71,6 +72,16 @@ Un champ vide masque l'élément correspondant. Le schéma Zod (`src/content.con
 - Pas d'intégration du flux Instagram : l'API Meta exige un compte pro + jeton qui expire, et injecte des traceurs. Lien simple.
 - Photos servies depuis `public/` (pas d'optimisation Astro) car c'est ce que Pages CMS sait écrire simplement. Demander des JPEG < 500 Ko (voir guide).
 - Une impression de la page (Ctrl+P) donne un programme propre pour le panneau de la mairie.
+
+## Rubrique « La mer à Villerville »
+
+- `scripts/mer.mjs` interroge Open-Meteo (prévisions météo + modèle marin `sea_level_height_msl`) au moment du build et écrit `public/mer.json` (non versionné). Les visiteurs ne contactent jamais Open-Meteo : pas de donnée transmise à un tiers.
+- Le workflow tourne **chaque jour à 4 h 15 UTC** : la page contient toujours 7 jours de prévisions, donc le tableau reste juste même si un build saute.
+- Si l'API échoue, le build passe quand même et la rubrique est masquée (ainsi que son entrée de menu). Idem si le fichier a plus de 7 jours.
+- Horaires : basse mer à ±15 min des tables publiées ; la pleine mer est donnée en **plage horaire** (tenue du plein de l'estuaire de la Seine, le modèle à ~8 km ne la situe pas plus finement).
+- Coefficient : marnage à Brest ÷ 5,80 m × 100 (définition SHOM : 100 = 6,10 m ; diviseur recalé sur les coefficients publiés de décembre 2026, écart ≤ 3–5 points). Affiché comme estimation.
+- Licence : API gratuite Open-Meteo, usage non commercial (site associatif sans pub ni abonnement), attribution CC BY 4.0 présente sous le tableau.
+- **Point d'attention GitHub** : sur un dépôt public, les tâches planifiées sont suspendues après 60 jours sans commit. Une modification de contenu par l'éditeur suffit à les maintenir ; sinon, relancer « Publier le site » depuis l'onglet Actions.
 
 ## À compléter avec l'association
 

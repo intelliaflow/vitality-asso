@@ -4,9 +4,10 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
-  # Weekly rebuild so past events disappear even without edits.
+  # Daily rebuild at dawn: fresh tide and weather forecast for the "La mer" panel,
+  # and past events disappear even without edits.
   schedule:
-    - cron: '0 4 * * 1'
+    - cron: '15 4 * * *'
 
 permissions:
   contents: read
@@ -29,6 +30,7 @@ jobs:
       - id: pages
         uses: actions/configure-pages@v6
       - run: npm ci
+      - run: npm run mer
       - run: npm run build
         env:
           SITE: ${{ steps.pages.outputs.origin }}

@@ -1,0 +1,358 @@
+---
+// "La mer à Villerville": tide curve, tide coefficient dial, wind rose and sky.
+// Data comes from /mer.json, written at build time by scripts/mer.mjs.
+// Without data (or without JavaScript) the whole section stays hidden.
+import { withBase } from '../lib/format';
+
+// Coefficient dial: half circle from 20 (left) to 120 (right).
+const C = { x: 120, y: 122, r: 92 };
+const point = (v: number, r: number) => {
+  const a = (Math.PI * (v - 20)) / 100;
+  return { x: +(C.x - r * Math.cos(a)).toFixed(1), y: +(C.y - r * Math.sin(a)).toFixed(1) };
+};
+const arc = (from: number, to: number, r: number) => {
+  const a = point(from, r);
+  const b = point(to, r);
+  return `M${a.x} ${a.y} A${r} ${r} 0 0 1 ${b.x} ${b.y}`;
+};
+const graduations = Array.from({ length: 21 }, (_, i) => 20 + i * 5).map((v) => ({
+  v,
+  a: point(v, C.r),
+  b: point(v, v % 10 === 0 ? C.r - 10 : C.r - 6),
+}));
+const chiffres = [20, 45, 70, 95, 120].map((v) => ({ v, ...point(v, C.r - 22) }));
+
+// Tide chart frame: 24 hours across x = 24..304, water between y = 18 and 128.
+const heures = [0, 6, 12, 18, 24].map((h) => ({
+  x: 24 + (h * 280) / 24,
+  t: h === 0 ? '0 h' : h === 12 ? 'midi' : h === 24 ? '24 h' : `${h} h`,
+}));
+
+// Wind rose ticks every 22.5°.
+const rose = Array.from({ length: 16 }, (_, i) => {
+  const a = (i * Math.PI) / 8;
+  const r1 = i % 4 === 0 ? 50 : i % 2 === 0 ? 54 : 57;
+  return {
+    x1: +(80 + r1 * Math.sin(a)).toFixed(1), y1: +(80 - r1 * Math.cos(a)).toFixed(1),
+    x2: +(80 + 60 * Math.sin(a)).toFixed(1), y2: +(80 - 60 * Math.cos(a)).toFixed(1),
+  };
+});
+---
+<section id="la-mer" class="mer" aria-labelledby="t-mer" data-src={withBase('/mer.json')} hidden>
+  <h2 id="t-mer"><span>La mer à Villerville</span></h2>
+  <p class="mer-date" data-champ="date"></p>
+
+  <div class="mer-grille">
+    <figure class="mer-carte">
+      <figcaption class="mer-titre">La marée du jour</figcaption>
+      <svg class="maree" viewBox="0 0 320 160" aria-hidden="true">
+        <defs>
+          <pattern id="hachures" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+            <line x1="0" y1="0" x2="0" y2="6" />
+          </pattern>
+        </defs>
+        <path class="maree-eau" d="" />
+        <path class="maree-ligne" d="" pathLength="1" />
+        <line class="maree-axe" x1="24" y1="134" x2="304" y2="134" />
+        {heures.map((h) => (
+          <g class="maree-heure">
+            <line x1={h.x} y1="134" x2={h.x} y2="139" />
+            <text x={h.x} y="151">{h.t}</text>
+          </g>
+        ))}
+        <line class="maree-maintenant" x1="0" y1="14" x2="0" y2="134" />
+        <g class="bateau" transform="translate(-50 0)">
+          <g class="bateau-houle">
+            <path class="coque" d="M-12 -3 L12 -3 L8 3 L-8 3 Z" />
+            <path class="voile" d="M-1 -5 L-1 -24 L9 -6 Z" />
+            <path class="foc" d="M-3 -6 L-3 -19 L-10 -6 Z" />
+          </g>
+        </g>
+        <g class="maree-reperes"></g>
+      </svg>
+      <p class="mer-legende"><strong data-champ="sens"></strong> <span data-champ="maree"></span></p>
+    </figure>
+
+    <figure class="mer-carte">
+      <figcaption class="mer-titre">Coefficient de marée</figcaption>
+      <svg class="cadran" viewBox="0 0 240 140" aria-hidden="true">
+        <path class="zone zone-mortes" d={arc(20, 70, C.r + 6)} />
+        <path class="zone zone-vives" d={arc(70, 95, C.r + 6)} />
+        <path class="zone zone-grandes" d={arc(95, 120, C.r + 6)} />
+        <path class="cadran-bord" d={arc(20, 120, C.r)} />
+        {graduations.map((g) => <line class={g.v % 10 === 0 ? 'grad grad-forte' : 'grad'} x1={g.a.x} y1={g.a.y} x2={g.b.x} y2={g.b.y} />)}
+        {chiffres.map((c) => <text class="chiffre" x={c.x} y={c.y + 4}>{c.v}</text>)}
+        <g class="aiguille">
+          <line x1={C.x} y1={C.y} x2={C.x - C.r + 14} y2={C.y} />
+          <path d={`M${C.x - C.r + 8} ${C.y} l10 -4 v8 z`} />
+        </g>
+        <circle class="pivot" cx={C.x} cy={C.y} r="5" />
+        <text class="coef" x={C.x} y={C.y - 22} data-champ="coef"></text>
+      </svg>
+      <p class="mer-legende"><strong data-champ="categorie"></strong> <span data-champ="coefs"></span></p>
+    </figure>
+
+    <figure class="mer-carte">
+      <figcaption class="mer-titre">Vent et ciel</figcaption>
+      <div class="ciel">
+        <svg class="rose" viewBox="0 0 160 160" aria-hidden="true">
+          <circle cx="80" cy="80" r="62" />
+          <circle cx="80" cy="80" r="58" />
+          {rose.map((t) => <line x1={t.x1} y1={t.y1} x2={t.x2} y2={t.y2} />)}
+          <text x="80" y="14">N</text>
+          <text x="152" y="84">E</text>
+          <text x="80" y="156">S</text>
+          <text x="8" y="84">O</text>
+          <g class="fleche">
+            <g class="fleche-souffle">
+              <line x1="80" y1="122" x2="80" y2="44" />
+              <path d="M80 34 L72 50 L80 46 L88 50 Z" />
+              <path class="empennage" d="M80 122 l-7 9 M80 114 l-7 9 M80 122 l7 9 M80 114 l7 9" />
+            </g>
+          </g>
+        </svg>
+        <div class="temps">
+          <svg class="picto" viewBox="0 0 64 54" aria-hidden="true">
+            <g class="picto-soleil">
+              <circle cx="22" cy="20" r="8" />
+              <path class="rayons" d="M22 4v5M22 31v5M6 20h5M33 20h5M10.7 8.7l3.5 3.5M29.8 27.8l3.5 3.5M10.7 31.3l3.5-3.5M29.8 12.2l3.5-3.5" />
+            </g>
+            <path class="picto-lune" d="M28 8a12 12 0 1 0 10 18a10 10 0 0 1 -10 -18z" />
+            <path class="picto-nuage" d="M18 38h28a8 8 0 0 0 0-16a11 11 0 0 0-21-2a8 8 0 0 0-7 18z" />
+            <path class="picto-pluie" d="M22 42l-3 6M31 42l-3 6M40 42l-3 6" />
+            <path class="picto-neige" d="M22 44h.1M31 46h.1M40 44h.1" />
+            <path class="picto-orage" d="M33 38l-5 7h5l-4 7" />
+            <path class="picto-brume" d="M8 30h40M14 36h40M8 42h40" />
+          </svg>
+          <p class="temperature" data-champ="temperature"></p>
+        </div>
+      </div>
+      <p class="mer-legende"><strong data-champ="vent"></strong> <span data-champ="ciel"></span></p>
+    </figure>
+  </div>
+
+  <p class="mer-note">
+    Prévisions indicatives calculées par <a href="https://open-meteo.com/">Open-Meteo</a> (licence CC BY 4.0),
+    mises à jour chaque matin. Le coefficient est estimé à partir du port de référence de Brest.
+    Ne pas utiliser pour la navigation ni pour la pêche à pied : horaires officiels sur <a href="https://maree.shom.fr/">maree.shom.fr</a>.
+  </p>
+</section>
+
+<script>
+  type Serie = { time: number[]; [k: string]: number[] };
+  type Donnees = { genere: string; meteo: { hourly: Serie }; mer: { hourly: Serie }; brest: { hourly: Serie } };
+  type Pt = { t: number; h: number };
+  type Ext = Pt & { haut: boolean };
+
+  const TZ = 'Europe/Paris';
+  const X0 = 24, X1 = 304, Y0 = 18, Y1 = 128;
+
+  const sec = document.getElementById('la-mer') as HTMLElement | null;
+  if (sec) demarrer(sec);
+
+  async function demarrer(sec: HTMLElement) {
+    let d: Donnees;
+    try {
+      const r = await fetch(sec.dataset.src!, { cache: 'no-cache' });
+      if (!r.ok) return;
+      d = await r.json();
+    } catch { return; }
+    if (!dessiner(sec, d)) return;
+    sec.hidden = false;
+    document.querySelector('[data-lien-mer]')?.removeAttribute('hidden');
+    // The boat follows the clock while the page stays open.
+    setInterval(() => dessiner(sec, d), 5 * 60 * 1000);
+  }
+
+  const champ = (sec: HTMLElement, n: string) => sec.querySelector<HTMLElement | SVGTextElement>(`[data-champ="${n}"]`)!;
+  const cleJour = (ms: number) => new Date(ms).toLocaleDateString('sv-SE', { timeZone: TZ });
+  const heure = (ms: number) => {
+    const p = new Intl.DateTimeFormat('fr-FR', { hour: 'numeric', minute: '2-digit', timeZone: TZ })
+      .formatToParts(new Date(Math.round(ms / 300000) * 300000));
+    const h = p.find((x) => x.type === 'hour')!.value;
+    const m = p.find((x) => x.type === 'minute')!.value;
+    return m === '00' ? `${+h}\u00a0h` : `${+h}\u00a0h\u00a0${m}`;
+  };
+
+  function points(s: Serie, cle: string): Pt[] {
+    return s.time.map((t, i) => ({ t: t * 1000, h: s[cle][i] })).filter((p) => p.h != null && !Number.isNaN(p.h));
+  }
+
+  /** High and low waters, refined between hourly values by a parabola. */
+  function extremes(p: Pt[]): Ext[] {
+    let e: Ext[] = [];
+    for (let i = 1; i < p.length - 1; i++) {
+      const [a, b, c] = [p[i - 1].h, p[i].h, p[i + 1].h];
+      const haut = b > a && b >= c;
+      if (!haut && !(b < a && b <= c)) continue;
+      const den = a - 2 * b + c;
+      const k = den ? (0.5 * (a - c)) / den : 0;
+      e.push({ t: p[i].t + k * (p[i + 1].t - p[i].t), h: b - 0.25 * (a - c) * k, haut });
+    }
+    // The Seine estuary has a long, sometimes double high water ("tenue du plein"):
+    // drop small wiggles, then keep one extreme per rise or fall.
+    for (let fait = false; !fait; ) {
+      fait = true;
+      for (let i = 0; i < e.length - 1; i++) {
+        if (e[i].haut !== e[i + 1].haut && Math.abs(e[i].h - e[i + 1].h) < 0.35) {
+          e.splice(i, 2); fait = false; break;
+        }
+      }
+    }
+    const net: Ext[] = [];
+    for (const x of e) {
+      const y = net[net.length - 1];
+      if (y && y.haut === x.haut) { if (x.haut ? x.h > y.h : x.h < y.h) net[net.length - 1] = x; }
+      else net.push(x);
+    }
+    return net;
+  }
+
+  /** Tide coefficient for each Brest high water. By definition coefficient 100 is a
+   *  6.10 m range at Brest; the model slightly underestimates ranges, so the divisor
+   *  is calibrated on SHOM coefficients (Dec. 2026: within about 3 points). */
+  function coefficients(brest: Ext[]) {
+    const r: { t: number; c: number }[] = [];
+    brest.forEach((x, i) => {
+      const av = brest[i - 1], ap = brest[i + 1];
+      if (!x.haut || !av || !ap) return;
+      const marnage = x.h - (av.h + ap.h) / 2;
+      r.push({ t: x.t, c: Math.round((marnage / 5.8) * 100) });
+    });
+    return r;
+  }
+
+  const niveau = (p: Pt[], t: number) => {
+    const i = p.findIndex((x) => x.t > t);
+    if (i <= 0) return null;
+    const a = p[i - 1], b = p[i];
+    return a.h + ((b.h - a.h) * (t - a.t)) / (b.t - a.t);
+  };
+
+  /** Smooth path through points (Catmull-Rom turned into cubic Béziers). */
+  function courbe(q: { x: number; y: number }[]) {
+    let d = `M${q[0].x.toFixed(1)} ${q[0].y.toFixed(1)}`;
+    for (let i = 0; i < q.length - 1; i++) {
+      const p0 = q[i - 1] ?? q[i], p1 = q[i], p2 = q[i + 1], p3 = q[i + 2] ?? p2;
+      const c1 = { x: p1.x + (p2.x - p0.x) / 6, y: p1.y + (p2.y - p0.y) / 6 };
+      const c2 = { x: p2.x - (p3.x - p1.x) / 6, y: p2.y - (p3.y - p1.y) / 6 };
+      d += ` C${c1.x.toFixed(1)} ${c1.y.toFixed(1)} ${c2.x.toFixed(1)} ${c2.y.toFixed(1)} ${p2.x.toFixed(1)} ${p2.y.toFixed(1)}`;
+    }
+    return d;
+  }
+
+  /** High water lasts long in the Seine estuary: give the window where the sea
+   *  stays within 20 cm of its top, rounded to the quarter hour. */
+  function etale(p: Pt[], x: Ext) {
+    const pas = 5 * 60000, q = 15 * 60000;
+    let a = x.t, b = x.t;
+    while ((niveau(p, a - pas) ?? -99) >= x.h - 0.2 && a > x.t - 4 * 36e5) a -= pas;
+    while ((niveau(p, b + pas) ?? -99) >= x.h - 0.2 && b < x.t + 4 * 36e5) b += pas;
+    return { de: Math.round(a / q) * q, a: Math.round(b / q) * q };
+  }
+  const plage = (w: { de: number; a: number }) => `${heure(w.de)} et ${heure(w.a)}`;
+
+  const SECTEURS = ['nord', 'nord-est', 'est', 'sud-est', 'sud', 'sud-ouest', 'ouest', 'nord-ouest'];
+
+  function ciel(code: number, jour: boolean): [string[], string] {
+    const astre = jour ? 'soleil' : 'lune';
+    if (code === 0) return [[astre], jour ? 'Grand soleil' : 'Nuit claire'];
+    if (code <= 2) return [[astre, 'nuage'], 'Éclaircies'];
+    if (code === 3) return [['nuage'], 'Ciel couvert'];
+    if (code <= 48) return [['brume'], 'Brouillard'];
+    if (code <= 57) return [['nuage', 'pluie'], 'Bruine'];
+    if (code <= 67) return [['nuage', 'pluie'], 'Pluie'];
+    if (code <= 77 || code === 85 || code === 86) return [['nuage', 'neige'], 'Neige'];
+    if (code <= 82) return [[astre, 'nuage', 'pluie'], 'Averses'];
+    return [['nuage', 'orage'], 'Orage'];
+  }
+
+  function dessiner(sec: HTMLElement, d: Donnees): boolean {
+    const now = Date.now();
+    const auj = cleJour(now);
+    const mer = points(d.mer.hourly, 'sea_level_height_msl');
+    const brest = points(d.brest.hourly, 'sea_level_height_msl');
+    const jourMer = mer.filter((p) => cleJour(p.t) === auj);
+    if (jourMer.length < 20) return false; // stale or broken file: keep the panel hidden
+    const debut = jourMer[0].t;
+    const fin = mer.find((p) => p.t > debut && cleJour(p.t) !== auj && p.t > jourMer[jourMer.length - 1].t)?.t ?? debut + 864e5;
+    const trace = mer.filter((p) => p.t >= debut && p.t <= fin);
+
+    // Tide curve, scaled on the whole week so calm and strong days look different.
+    const hs = mer.map((p) => p.h);
+    const hMin = Math.min(...hs), hMax = Math.max(...hs);
+    const X = (t: number) => X0 + ((t - debut) / (fin - debut)) * (X1 - X0);
+    const Y = (h: number) => Y1 - ((h - hMin) / (hMax - hMin)) * (Y1 - Y0);
+    const ligne = courbe(trace.map((p) => ({ x: X(p.t), y: Y(p.h) })));
+    sec.querySelector('.maree-ligne')!.setAttribute('d', ligne);
+    sec.querySelector('.maree-eau')!.setAttribute('d', `${ligne} L${X1} 134 L${X0} 134 Z`);
+
+    const ext = extremes(mer);
+    const reperes = sec.querySelector('.maree-reperes')!;
+    reperes.replaceChildren();
+    const ns = 'http://www.w3.org/2000/svg';
+    for (const x of ext.filter((e) => e.t >= debut && e.t <= fin)) {
+      const g = document.createElementNS(ns, 'g');
+      g.setAttribute('class', x.haut ? 'repere haut' : 'repere bas');
+      const c = document.createElementNS(ns, 'circle');
+      c.setAttribute('cx', X(x.t).toFixed(1)); c.setAttribute('cy', Y(x.h).toFixed(1)); c.setAttribute('r', '2.5');
+      const t = document.createElementNS(ns, 'text');
+      t.setAttribute('x', Math.min(290, Math.max(38, X(x.t))).toFixed(1));
+      t.setAttribute('y', (x.haut ? Y(x.h) - 8 : Y(x.h) + 15).toFixed(1));
+      if (x.haut) { const w = etale(mer, x); t.textContent = `${heure(w.de)}–${heure(w.a)}`; }
+      else t.textContent = heure(x.t);
+      g.append(c, t);
+      reperes.append(g);
+    }
+
+    const hNow = niveau(mer, now);
+    const xNow = X(now);
+    sec.querySelector('.maree-maintenant')!.setAttribute('transform', `translate(${xNow.toFixed(1)} 0)`);
+    if (hNow != null) sec.querySelector('.bateau')!.setAttribute('transform', `translate(${xNow.toFixed(1)} ${Y(hNow).toFixed(1)})`);
+
+    const suivants = ext.filter((e) => e.t > now);
+    const pm = suivants.find((e) => e.haut), bm = suivants.find((e) => !e.haut);
+    const monte = suivants[0]?.haut ?? true;
+    champ(sec, 'sens').textContent = monte ? 'La mer monte.' : 'La mer descend.';
+    champ(sec, 'maree').textContent = [
+      pm && `Pleine mer entre ${plage(etale(mer, pm))}${cleJour(pm.t) !== auj ? ' (demain)' : ''}`,
+      bm && `basse mer vers ${heure(bm.t)}${cleJour(bm.t) !== auj ? ' (demain)' : ''}`,
+    ].filter(Boolean).join(', ').replace(/^b/, 'B') + '.';
+
+    // Coefficient: the one of the Brest high water closest to now.
+    const coefs = coefficients(extremes(brest));
+    const duJour = coefs.filter((c) => cleJour(c.t) === auj);
+    const proche = [...coefs].sort((a, b) => Math.abs(a.t - now) - Math.abs(b.t - now))[0];
+    if (proche) {
+      const v = Math.max(20, Math.min(120, proche.c));
+      sec.style.setProperty('--angle', `${(180 * (v - 20)) / 100}deg`);
+      champ(sec, 'coef').textContent = String(proche.c);
+      const [cat, sens] = proche.c < 70 ? ['Mortes-eaux :', 'la mer monte et descend peu.']
+        : proche.c < 95 ? ['Vives-eaux :', 'la mer se retire loin.']
+        : ['Grande marée :', 'la mer se retire très loin, attention à la marée montante.'];
+      champ(sec, 'categorie').textContent = cat;
+      champ(sec, 'coefs').textContent = `${sens} Aujourd'hui : ${duJour.map((c) => c.c).join(' puis ') || proche.c}.`;
+    }
+
+    // Weather at the current hour.
+    const m = d.meteo.hourly;
+    let i = m.time.findIndex((t) => t * 1000 > now) - 1;
+    if (i < 0) i = 0;
+    const dir = m.wind_direction_10m[i], vit = Math.round(m.wind_speed_10m[i]), raf = Math.round(m.wind_gusts_10m[i]);
+    sec.style.setProperty('--vent', `${(dir + 180) % 360}deg`);
+    sec.style.setProperty('--souffle', `${Math.max(0.9, 4 - vit / 15).toFixed(2)}s`);
+    sec.style.setProperty('--ampleur', `${Math.min(10, 2 + vit / 6).toFixed(1)}deg`);
+    champ(sec, 'vent').textContent = `Vent de ${SECTEURS[Math.round(dir / 45) % 8]}, ${vit} km/h`
+      + (raf > vit + 10 ? `, rafales à ${raf} km/h.` : '.');
+    const [pictos, mot] = ciel(m.weather_code[i], m.is_day[i] === 1);
+    sec.querySelectorAll<SVGElement>('.picto > *').forEach((el) => {
+      el.style.display = pictos.some((p) => el.classList.contains(`picto-${p}`)) ? '' : 'none';
+    });
+    champ(sec, 'temperature').textContent = `${Math.round(m.temperature_2m[i])} °C`;
+    champ(sec, 'ciel').textContent = `${mot}.`;
+
+    const date = new Intl.DateTimeFormat('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', timeZone: TZ }).format(new Date(now));
+    champ(sec, 'date').textContent = `${date[0].toUpperCase()}${date.slice(1)}, ${heure(now)}`;
+    return true;
+  }
+</script>

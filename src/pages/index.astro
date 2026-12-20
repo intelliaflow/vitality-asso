@@ -4,6 +4,7 @@ import Base from '../layouts/Base.astro';
 import Vagues from '../components/Vagues.astro';
 import Affiche from '../components/Affiche.astro';
 import Vignette from '../components/Vignette.astro';
+import TableauMer from '../components/TableauMer.astro';
 import { withBase, jour, mois, dateLongue, isoJour, telHref } from '../lib/format';
 
 const infos = (await getEntry('infos', 'association'))!.data;
@@ -38,6 +39,7 @@ const osm = (q: string) => `https://www.openstreetmap.org/search?query=${encodeU
 
   <nav class="barre" aria-label="Sommaire">
     <ul class="sommaire">
+      <li data-lien-mer hidden><a href="#la-mer">La mer</a></li>
       <li><a href="#activites">Activités</a></li>
       <li><a href="#rendez-vous">Rendez-vous</a></li>
       <li><a href="#lieux">Lieux</a></li>
@@ -54,6 +56,8 @@ const osm = (q: string) => `https://www.openstreetmap.org/search?query=${encodeU
       <p class="lettrine">{infos.presentation}</p>
       <p class="tampon" aria-hidden="true"><span>Association<br />loi 1901</span><b>{annee}</b></p>
     </section>
+
+    <TableauMer />
 
     <section id="activites" aria-labelledby="t-activites">
       <h2 id="t-activites"><span>Les activités</span></h2>
@@ -237,7 +241,7 @@ const osm = (q: string) => `https://www.openstreetmap.org/search?query=${encodeU
           if (e.isIntersecting) { e.target.classList.add('vu'); io.unobserve(e.target); }
         }
       }, { threshold: 0.2 });
-      document.querySelectorAll('.bandeau, main h2, .activite, .rdv, .lieux li, .encadre, .virement, .tampon, .merci, .carte-postale')
+      document.querySelectorAll('.bandeau, main h2, .activite, .rdv, .lieux li, .encadre, .virement, .tampon, .merci, .carte-postale, .mer-carte')
         .forEach((el) => io.observe(el));
     }
 

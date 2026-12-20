@@ -235,6 +235,7 @@ h2::before, h2::after { content: ''; flex: 1; border-top: 1px solid var(--encre)
 .capitale { display: inline-block; }
 .capitale::first-letter { text-transform: uppercase; }
 .agenda-vide { text-align: center; font-style: italic; }
+.agenda-ailleurs { text-align: center; margin-top: 1.25rem; }
 
 /* ---------- Lieux ---------- */
 .lieux {

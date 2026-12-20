@@ -28,23 +28,24 @@ const annee = infos.date_declaration.getFullYear();
 const osm = (q: string) => `https://www.openstreetmap.org/search?query=${encodeURIComponent(q)}`;
 ---
 <Base>
-  <header class="entete">
+  <header class="entete" id="haut">
     <p class="surtitre">{infos.commune} · Côte Fleurie</p>
     <h1 class="titre">{infos.nom}</h1>
     <p class="accroche">{infos.accroche}</p>
     <Vagues />
     <p class="saison">Programme de la saison <strong>{infos.saison}</strong></p>
-    <nav aria-label="Sommaire">
-      <ul class="sommaire">
-        <li><a href="#activites">Activités</a></li>
-        <li><a href="#rendez-vous">Rendez-vous</a></li>
-        <li><a href="#lieux">Lieux</a></li>
-        <li><a href="#adhesion">Adhésion</a></li>
-        {infos.iban && <li><a href="#soutenir">Soutenir</a></li>}
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-    </nav>
   </header>
+
+  <nav class="barre" aria-label="Sommaire">
+    <ul class="sommaire">
+      <li><a href="#activites">Activités</a></li>
+      <li><a href="#rendez-vous">Rendez-vous</a></li>
+      <li><a href="#lieux">Lieux</a></li>
+      <li><a href="#adhesion">Adhésion</a></li>
+      {infos.iban && <li><a href="#soutenir">Soutenir</a></li>}
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
 
   <main id="contenu">
     <figure class="bandeau"><Affiche /></figure>
@@ -191,7 +192,7 @@ const osm = (q: string) => `https://www.openstreetmap.org/search?query=${encodeU
     <Vagues />
     <p>{infos.nom} · association loi 1901 déclarée le {dateLongue(infos.date_declaration).replace(/^\S+ /, '')} · RNA {infos.rna}</p>
     <p>Siège : {infos.siege}</p>
-    <p><a href={withBase('/mentions-legales/')}>Mentions légales</a></p>
+    <p><a href="#haut">Retour en haut de page</a> · <a href={withBase('/mentions-legales/')}>Mentions légales</a></p>
   </footer>
 
   <script>
@@ -222,6 +223,27 @@ const osm = (q: string) => `https://www.openstreetmap.org/search?query=${encodeU
       }, { threshold: 0.2 });
       document.querySelectorAll('.bandeau, main h2, .activite, .rdv, .lieux li, .encadre, .virement, .tampon, .merci, .carte-postale')
         .forEach((el) => io.observe(el));
+    }
+
+    // Highlight the menu entry of the section being read.
+    const liens = new Map(
+      [...document.querySelectorAll<HTMLAnchorElement>('.sommaire a')].map((a) => [a.hash.slice(1), a]),
+    );
+    if ('IntersectionObserver' in window) {
+      const suivi = new IntersectionObserver((entries) => {
+        for (const e of entries) {
+          if (!e.isIntersecting) continue;
+          liens.forEach((a) => a.removeAttribute('aria-current'));
+          const actif = liens.get(e.target.id);
+          actif?.setAttribute('aria-current', 'true');
+          // On phones the menu scrolls sideways: keep the active entry visible.
+          const ul = actif?.closest('ul');
+          if (actif && ul && ul.scrollWidth > ul.clientWidth) {
+            ul.scrollTo({ left: actif.offsetLeft - ul.clientWidth / 2 + actif.offsetWidth / 2, behavior: 'smooth' });
+          }
+        }
+      }, { rootMargin: '-30% 0px -60% 0px' });
+      liens.forEach((_, id) => { const el = document.getElementById(id); if (el) suivi.observe(el); });
     }
 
     // Hide events whose date has passed since the last site build.

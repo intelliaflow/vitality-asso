@@ -37,7 +37,7 @@ body {
   hanging-punctuation: first;
 }
 
-body > header, main, body > footer {
+body > header, body > nav, main, body > footer {
   width: min(100% - 2.5rem, var(--mesure));
   margin-inline: auto;
 }
@@ -62,8 +62,7 @@ a:hover { color: var(--rouge); text-decoration-thickness: 2px; }
 /* ---------- Masthead ---------- */
 .entete {
   text-align: center;
-  padding-block: 2.5rem 1.5rem;
-  border-bottom: 3px double var(--encre);
+  padding-block: 2.5rem 0;
 }
 .entete::before {
   content: ''; display: block; border-top: 3px double var(--encre);
@@ -92,15 +91,25 @@ a:hover { color: var(--rouge); text-decoration-thickness: 2px; }
 .saison { font-variant: small-caps; letter-spacing: .08em; margin: .5rem 0 1.25rem; }
 .saison strong { color: var(--rouge); font-weight: 600; white-space: nowrap; }
 
-.sommaire {
-  list-style: none; margin: 0; padding: .6rem 0 0;
+/* Sticky menu: stays reachable while reading any section. */
+.barre {
+  position: sticky; top: 0; z-index: 10;
+  background: var(--papier);
   border-top: 1px solid var(--filet);
+  border-bottom: 3px double var(--encre);
+}
+.sommaire {
+  list-style: none; margin: 0; padding: .45rem 0;
   display: flex; flex-wrap: wrap; justify-content: center; gap: .25rem 0;
   font-family: var(--titre); font-variant: small-caps; letter-spacing: .06em;
 }
 .sommaire li + li::before { content: '·'; margin-inline: .6rem; color: var(--filet); }
+.sommaire a[aria-current] { color: var(--rouge); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .3em; }
 @media (max-width: 34rem) {
-  .sommaire { gap: .2rem 1.1rem; }
+  /* One scrollable line on phones so the bar stays thin. */
+  .sommaire { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; gap: 1.1rem; scrollbar-width: none; padding-inline: .2rem; }
+  .sommaire::-webkit-scrollbar { display: none; }
+  .sommaire li { flex: none; }
   .sommaire li + li::before { content: none; }
 }
 .sommaire a { color: var(--encre); text-decoration: none; padding: .3rem .1rem; }
@@ -114,7 +123,8 @@ a:hover { color: var(--rouge); text-decoration-thickness: 2px; }
 .separateur { margin-block: 2rem .5rem; }
 
 /* ---------- Sections ---------- */
-main > section { padding-top: 1rem; scroll-margin-top: 1rem; }
+main > section { padding-top: 1rem; scroll-margin-top: 3.5rem; }
+html { scroll-padding-top: 3.5rem; }
 
 h2 {
   font-size: 1.6rem;
@@ -342,7 +352,7 @@ h2::before, h2::after { content: ''; flex: 1; border-top: 1px solid var(--encre)
 @media print {
   html { font-size: 11pt; }
   body { background: #fff; }
-  .sommaire, .evitement, .separateur, .tampon, .photo, .bandeau, .medaillon, .copier { display: none !important; }
+  .barre, .evitement, .separateur, .tampon, .photo, .bandeau, .medaillon, .copier { display: none !important; }
   a { color: inherit; text-decoration: none; }
   .activite, .rdv, .lieux li { break-inside: avoid; }
 }

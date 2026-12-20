@@ -348,6 +348,8 @@ h2::before, h2::after { content: ''; flex: 1; border-top: 1px solid var(--encre)
   text-align: center; font-size: .9rem; color: var(--encre-douce);
 }
 .pied p { margin-bottom: .3rem; }
+.pied-embleme { display: block; width: 9.5rem; height: auto; margin: 0 auto 1rem; }
+.marque { display: block; width: 4.6rem; height: auto; margin: 0 auto .6rem; }
 
 /* ---------- La mer à Villerville (tide, coefficient, wind) ---------- */
 .mer-date { text-align: center; font-style: italic; color: var(--encre-douce); margin-top: -1rem; }

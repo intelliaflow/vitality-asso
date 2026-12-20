@@ -25,6 +25,7 @@ const jsonLd = {
   name: infos.nom,
   description: infos.presentation,
   url: new URL(withBase('/'), Astro.site).href,
+  logo: new URL(withBase('/logo.png'), Astro.site).href,
   address: {
     '@type': 'PostalAddress',
     streetAddress: infos.siege.split(',')[0],

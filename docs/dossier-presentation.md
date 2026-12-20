@@ -68,7 +68,7 @@ Neuf points à trancher avec le président, dans l’ordre d’importance. La co
 | Propriété du site | Créer un compte GitHub au nom de l’asso et y transférer le site |  |
 | Adresse du site | Acheter vitality-asso.fr (environ 10 € par an), si elle est disponible |  |
 | Qui met à jour | Le président et une seconde personne, pour ne jamais dépendre d’un seul |  |
-| Groupe WhatsApp | Publier le lien d’invitation, après avoir activé « Approuver les nouveaux membres » |  |
+| Groupe WhatsApp | Publier le lien d’invitation, après avoir activé « Approuver les nouveaux membres » | Lien publié sur le site le 20/12 (approbation des membres : à vérifier) |
 | IBAN sur le site | Le garder : c’est l’usage pour les dons, un IBAN ne permet pas de retirer d’argent |  |
 | Reçu fiscal pour les dons | N’en parler que si l’asso est reconnue d’intérêt général |  |
 | Logo officiel | Choisir un seul logo : l’arbre vert ou les personnages bleu-vert | Arbre-personnage retenu le 20/12, redessiné aux couleurs du site |
@@ -82,7 +82,7 @@ Le site affiche « Horaires sur demande » ou masque la rubrique tant que ces in
 - [ ] Montant de la cotisation annuelle
 - [ ] Horaires réguliers du Qi Gong et des sorties nautiques, s’il y en a
 - [ ] Le Tai Chi devient-il un cours régulier après les ateliers découverte ?
-- [ ] Lien d’invitation au groupe WhatsApp (l’admin le trouve dans « Inviter via un lien »)
+- [x] Lien d’invitation au groupe WhatsApp (l’admin le trouve dans « Inviter via un lien »)
 - [ ] Adresse e-mail de contact de l’association
 - [ ] Nom du responsable de la publication
 - [x] Le logo choisi, en bonne qualité (fichier PNG ou SVG)

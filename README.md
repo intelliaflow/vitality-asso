@@ -74,7 +74,7 @@ Un champ vide masque l'élément correspondant. Le schéma Zod (`src/content.con
 ## Choix assumés
 
 - Pas de formulaire de contact : pas de backend, pas de spam, pas de données personnelles stockées. Lien `mailto:` dès qu'un e-mail est renseigné.
-- Pas de carte embarquée : lien OpenStreetMap (zéro traceur, zéro poids).
+- Pas de carte : les lieux sont donnés par leur adresse (zéro traceur, zéro poids).
 - Pas de page « activités de Villerville » : lien vers l'agenda officiel inDeauville à la place (pas de double saisie).
 - Pas d'intégration du flux Instagram : l'API Meta exige un compte pro + jeton qui expire, et injecte des traceurs. Lien simple.
 - Photos servies depuis `public/` (pas d'optimisation Astro) car c'est ce que Pages CMS sait écrire simplement. Demander des JPEG < 500 Ko (voir guide).

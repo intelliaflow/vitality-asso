@@ -21,8 +21,8 @@ Une seule page, organisée comme un programme de saison imprimé, avec un menu t
 | En-tête | Nom, devise « Bouger, partager, se ressourcer ensemble », illustration de Villerville (falaise, mer, cabines) |
 | La mer à Villerville | Marée du jour dessinée en courbe (un petit voilier indique l’heure), force de la marée sur un cadran (coefficient), vent et ciel. Mise à jour automatique chaque matin, rien à saisir |
 | Activités | Relaxation, Qi Gong au bâton, Tai Chi, balades entre terre et mer, sorties nautiques : horaire, lieu, animateur, tarif |
-| Rendez-vous | Les prochaines dates. Les dates passées disparaissent seules. Tampon « Annulé » en cas de météo |
-| Lieux | Espace Patrick Grainville, Salle des maquettes, esplanade du Club Nautique, Parc des Graves, avec lien vers la carte |
+| Rendez-vous | Les dates du mois à venir, et tout l’agenda d’un clic sur « Voir tout l’agenda ». Les dates passées disparaissent seules. Tampon « Annulé » en cas de météo |
+| Lieux | Espace Patrick Grainville, Salle des maquettes, esplanade du Club Nautique, Parc des Graves |
 | Adhérer | Comment rejoindre l’association |
 | Soutenir | Appel aux dons avec l’IBAN et un bouton « Copier » |
 | Ils nous accompagnent | Les partenaires de l’asso, présentés comme les remerciements d’un programme imprimé : nom, ce qu’ils apportent, lien, logo en noir et blanc. Pas de bannière publicitaire |

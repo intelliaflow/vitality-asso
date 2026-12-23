@@ -31,7 +31,6 @@ const partenaires = (await getCollection('partenaires', ({ data }) => data.publi
   .sort((a, b) => a.data.ordre - b.data.ordre || a.data.nom.localeCompare(b.data.nom, 'fr'));
 
 const annee = infos.date_declaration.getFullYear();
-const osm = (q: string) => `https://www.openstreetmap.org/search?query=${encodeURIComponent(q)}`;
 ---
 <Base>
   <header class="entete" id="haut">
@@ -127,6 +126,9 @@ const osm = (q: string) => `https://www.openstreetmap.org/search?query=${encodeU
           ))}
         </ol>
       ) : null}
+      <p class="agenda-tout" hidden>
+        <button type="button" class="bouton" aria-expanded="false">Voir tout l’agenda</button>
+      </p>
       <p class="agenda-vide" hidden={rendezVous.length > 0}>
         Pas de date annoncée pour le moment. Les prochaines séances et sorties sont publiées
         {infos.whatsapp ? <> sur <a href={infos.whatsapp}>notre groupe WhatsApp</a></> : infos.instagram ? <> sur <a href={infos.instagram}>notre Instagram</a></> : ' ici'} dès qu’elles sont fixées.
@@ -144,7 +146,6 @@ const osm = (q: string) => `https://www.openstreetmap.org/search?query=${encodeU
             <h3>{l.nom}</h3>
             <p>{l.adresse}</p>
             {l.precision && <p class="note">{l.precision}</p>}
-            <p><a href={osm(`${l.nom}, ${l.adresse}`)}>Voir sur la carte<span class="sr"> : {l.nom}</span></a></p>
           </li>
         ))}
       </ul>
@@ -319,6 +320,29 @@ const osm = (q: string) => `https://www.openstreetmap.org/search?query=${encodeU
     });
     if (items.length && !visible) {
       document.querySelector('.agenda-vide')?.removeAttribute('hidden');
+    }
+
+    // Show the next month only; a button reveals the rest of the agenda.
+    // Without JavaScript every upcoming event stays visible.
+    const fin = new Date(today + 'T12:00:00');
+    fin.setMonth(fin.getMonth() + 1);
+    const limite = fin.toLocaleDateString('sv-SE');
+    const aVenir = [...items].filter((li) => !li.hidden);
+    const proches = aVenir.filter((li) => (li.dataset.date ?? '') <= limite);
+    const lointains = aVenir.filter((li) => (li.dataset.date ?? '') > limite);
+    const boite = document.querySelector<HTMLElement>('.agenda-tout');
+    const bouton = boite?.querySelector('button');
+    if (boite && bouton && proches.length && lointains.length) {
+      lointains.forEach((li) => { li.hidden = true; li.classList.add('plus-tard'); });
+      const libelle = `Voir tout l’agenda (${lointains.length} autre${lointains.length > 1 ? 's' : ''} rendez-vous)`;
+      bouton.textContent = libelle;
+      boite.hidden = false;
+      bouton.addEventListener('click', () => {
+        const ouvrir = bouton.getAttribute('aria-expanded') !== 'true';
+        lointains.forEach((li) => { li.hidden = !ouvrir; });
+        bouton.setAttribute('aria-expanded', String(ouvrir));
+        bouton.textContent = ouvrir ? 'Voir seulement le mois à venir' : libelle;
+      });
     }
   </script>
 </Base>

@@ -356,6 +356,13 @@ h2::before, h2::after { content: ''; flex: 1; border-top: 1px solid var(--encre)
 }
 .bouton:hover { color: var(--papier); background: var(--bleu); }
 
+[hidden] { display: none !important; }
+.agenda-tout { text-align: center; margin: 1.5rem 0 0; }
+button.bouton { border: 0; cursor: pointer; font-size: 1rem; }
+.rdv.plus-tard:not([hidden]) { animation: apparait .4s ease-out both; }
+@keyframes apparait { from { opacity: 0; transform: translateY(6px); } }
+@media (prefers-reduced-motion: reduce) { .rdv.plus-tard:not([hidden]) { animation: none; } }
+
 /* ---------- Footer ---------- */
 .pied {
   margin-top: 3rem; padding-block: 1rem 2.5rem;

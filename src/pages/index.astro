@@ -341,7 +341,7 @@ const annee = infos.date_declaration.getFullYear();
         const ouvrir = bouton.getAttribute('aria-expanded') !== 'true';
         lointains.forEach((li) => { li.hidden = !ouvrir; });
         bouton.setAttribute('aria-expanded', String(ouvrir));
-        bouton.textContent = ouvrir ? 'Voir seulement le mois à venir' : libelle;
+        bouton.textContent = ouvrir ? 'Afficher moins' : libelle;
       });
     }
   </script>

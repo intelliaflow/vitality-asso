@@ -30,7 +30,7 @@ Le menu de gauche contient quatre rubriques. Chacune correspond à une partie du
 
 | Rubrique | Ce que vous y changez | À quelle fréquence |
 | --- | --- | --- |
-| Rendez-vous | Les dates à venir : ateliers, balades, sorties, nettoyages | À chaque nouvelle date |
+| Agenda | Les dates à venir, rangées par activité : Relaxation, Tai Chi, Qi Gong, Balades, Kayak et paddle, Nettoyages de plage, Autres rendez-vous | À chaque nouvelle date |
 | Activités | Une fiche par activité : horaire, lieu, animateur, tarif, photo | Quand un horaire ou un tarif change |
 | Infos de l’association | Présentation, saison, téléphone, WhatsApp, cotisation, lieux, IBAN, photos « En images » | Une ou deux fois par an |
 | Partenaires | Ceux qui aident l’association : nom, une phrase sur ce qu’ils apportent, lien, logo | À chaque nouveau partenaire |
@@ -41,15 +41,17 @@ Un champ laissé vide n’apparaît pas sur le site. Par exemple, sans télépho
 
 ### Ajouter un rendez-vous
 
-1. Cliquez sur **Rendez-vous** dans le menu de gauche.
+Chaque animateur ne touche qu’aux rendez-vous de son activité. L’outil ne l’empêche pas techniquement : c’est une règle de confiance. Chaque modification est enregistrée avec le nom de son auteur et peut être annulée.
+
+1. Dans le menu de gauche, ouvrez **Agenda**, puis cliquez sur votre activité (par exemple **Tai Chi**). Pour une date qui ne correspond à aucune activité, prenez **Autres rendez-vous**.
 2. Cliquez sur le bouton de création, en anglais **Add** ou **New** (« Ajouter »).
-3. Remplissez au minimum le **Titre** et la **Date**. L’heure et le lieu sont conseillés, par exemple « 10 h 30 » et « Parc des Graves ».
+3. Le **Titre** et le **Lieu** habituels sont déjà remplis : vérifiez-les, puis choisissez la **Date**. L’heure est conseillée, par exemple « 10 h 30 » et « Parc des Graves ».
 4. Vérifiez que la case **Publié sur le site** est cochée.
 5. Cliquez sur **Save** (« Enregistrer »). Le rendez-vous est sur le site 2 minutes plus tard.
 
 ### Annoncer qu’un rendez-vous est annulé (météo, imprévu)
 
-1. **Rendez-vous**, puis cliquez sur le rendez-vous concerné.
+1. **Agenda**, votre activité, puis cliquez sur le rendez-vous concerné.
 2. Cochez la case **Annulé**.
 3. **Save**. Sur le site, le rendez-vous apparaît barré avec un tampon rouge « Annulé ».
 
@@ -59,7 +61,7 @@ Ne le supprimez pas : les personnes qui viennent vérifier voient ainsi claireme
 
 Une date pas encore sûre peut être publiée avec la case **Date à confirmer** cochée : le site affiche « Date à confirmer » sous le titre. C’est le cas aujourd’hui des ateliers de Tai Chi de janvier et février.
 
-1. **Rendez-vous**, puis cliquez sur le rendez-vous.
+1. **Agenda**, votre activité, puis cliquez sur le rendez-vous.
 2. Date retenue : décochez **Date à confirmer**. Date abandonnée : décochez **Publié sur le site**.
 3. **Save**.
 

@@ -6,6 +6,10 @@ media:
     output: /images
     extensions: [jpg, jpeg, png, webp]
 
+settings:
+  commit:
+    identity: user  # each change is signed with the editor's name
+
 content:
   - name: association
     label: Infos de l'association
@@ -76,25 +80,122 @@ content:
             - { value: qi-gong, label: Qi Gong au bâton }
             - { value: relaxation, label: Relaxation }
             - { value: randonnee, label: Randonnée }
-            - { value: nautique, label: Voile }
+            - { value: nautique, label: Kayak et paddle }
       - { name: ordre, label: Ordre d'affichage, type: number, default: 50, description: "Plus petit = plus haut dans la liste" }
       - { name: publie, label: Publié sur le site, type: boolean, default: true }
       - { name: body, label: Détails pratiques, type: rich-text }
 
-  - name: rendez-vous
-    label: Rendez-vous
-    type: collection
-    path: src/content/rendez-vous
-    fields:
-      - { name: titre, label: Titre, type: string, required: true }
-      - { name: date, label: Date, type: date, required: true }
-      - { name: heure, label: Heure, type: string, description: "Exemple : 10 h 30" }
-      - { name: lieu, label: Lieu, type: string }
-      - { name: resume, label: Description courte, type: text }
-      - { name: affiche, label: Affiche ou photo (facultatif), type: image }
-      - { name: a_confirmer, label: Date à confirmer, type: boolean, default: false, description: "Affiche « Date à confirmer ». Décochez dès que la date est sûre" }
-      - { name: annule, label: Annulé (météo, imprévu…), type: boolean, default: false, description: "Affiche un tampon « Annulé » sans supprimer le rendez-vous" }
-      - { name: publie, label: Publié sur le site, type: boolean, default: true }
+  # Agenda: one collection per activity, so each organiser finds their own dates first.
+  # Pages CMS (free plan) cannot restrict an editor to one collection: this is organisation, not access control.
+  - name: agenda
+    label: Agenda
+    type: group
+    items:
+      - name: rdv-relaxation
+        label: Relaxation
+        type: collection
+        path: src/content/rendez-vous/relaxation
+        view: { fields: [titre, date], primary: titre, sort: [date], default: { sort: date, order: asc } }
+        fields:
+          - { name: titre, label: Titre, type: string, required: true, default: "Atelier de relaxation" }
+          - { name: date, label: Date, type: date, required: true }
+          - { name: heure, label: Heure, type: string, description: "Exemple : 10 h 30" }
+          - { name: lieu, label: Lieu, type: string, default: "Salle des maquettes, rue des Poilus" }
+          - { name: resume, label: Description courte, type: text }
+          - { name: affiche, label: Affiche ou photo (facultatif), type: image }
+          - { name: a_confirmer, label: Date à confirmer, type: boolean, default: false, description: "Affiche « Date à confirmer ». Décochez dès que la date est sûre" }
+          - { name: annule, label: Annulé (météo, imprévu…), type: boolean, default: false, description: "Affiche un tampon « Annulé » sans supprimer le rendez-vous" }
+          - { name: publie, label: Publié sur le site, type: boolean, default: true }
+      - name: rdv-tai-chi
+        label: Tai Chi
+        type: collection
+        path: src/content/rendez-vous/tai-chi
+        view: { fields: [titre, date], primary: titre, sort: [date], default: { sort: date, order: asc } }
+        fields:
+          - { name: titre, label: Titre, type: string, required: true, default: "Tai Chi : atelier découverte" }
+          - { name: date, label: Date, type: date, required: true }
+          - { name: heure, label: Heure, type: string, description: "Exemple : 10 h 30" }
+          - { name: lieu, label: Lieu, type: string, default: "Salle des maquettes, rue des Poilus" }
+          - { name: resume, label: Description courte, type: text }
+          - { name: affiche, label: Affiche ou photo (facultatif), type: image }
+          - { name: a_confirmer, label: Date à confirmer, type: boolean, default: false, description: "Affiche « Date à confirmer ». Décochez dès que la date est sûre" }
+          - { name: annule, label: Annulé (météo, imprévu…), type: boolean, default: false, description: "Affiche un tampon « Annulé » sans supprimer le rendez-vous" }
+          - { name: publie, label: Publié sur le site, type: boolean, default: true }
+      - name: rdv-qi-gong
+        label: Qi Gong
+        type: collection
+        path: src/content/rendez-vous/qi-gong
+        view: { fields: [titre, date], primary: titre, sort: [date], default: { sort: date, order: asc } }
+        fields:
+          - { name: titre, label: Titre, type: string, required: true, default: "Qi Gong au bâton" }
+          - { name: date, label: Date, type: date, required: true }
+          - { name: heure, label: Heure, type: string, description: "Exemple : 10 h 30" }
+          - { name: lieu, label: Lieu, type: string, default: "Esplanade du Club Nautique" }
+          - { name: resume, label: Description courte, type: text }
+          - { name: affiche, label: Affiche ou photo (facultatif), type: image }
+          - { name: a_confirmer, label: Date à confirmer, type: boolean, default: false, description: "Affiche « Date à confirmer ». Décochez dès que la date est sûre" }
+          - { name: annule, label: Annulé (météo, imprévu…), type: boolean, default: false, description: "Affiche un tampon « Annulé » sans supprimer le rendez-vous" }
+          - { name: publie, label: Publié sur le site, type: boolean, default: true }
+      - name: rdv-balades
+        label: Balades
+        type: collection
+        path: src/content/rendez-vous/balades
+        view: { fields: [titre, date], primary: titre, sort: [date], default: { sort: date, order: asc } }
+        fields:
+          - { name: titre, label: Titre, type: string, required: true, default: "Balade entre terre et mer" }
+          - { name: date, label: Date, type: date, required: true }
+          - { name: heure, label: Heure, type: string, description: "Exemple : 10 h 30" }
+          - { name: lieu, label: Lieu, type: string, default: "Poste de secours du Parc des Graves" }
+          - { name: resume, label: Description courte, type: text }
+          - { name: affiche, label: Affiche ou photo (facultatif), type: image }
+          - { name: a_confirmer, label: Date à confirmer, type: boolean, default: false, description: "Affiche « Date à confirmer ». Décochez dès que la date est sûre" }
+          - { name: annule, label: Annulé (météo, imprévu…), type: boolean, default: false, description: "Affiche un tampon « Annulé » sans supprimer le rendez-vous" }
+          - { name: publie, label: Publié sur le site, type: boolean, default: true }
+      - name: rdv-nautique
+        label: Kayak et paddle
+        type: collection
+        path: src/content/rendez-vous/nautique
+        view: { fields: [titre, date], primary: titre, sort: [date], default: { sort: date, order: asc } }
+        fields:
+          - { name: titre, label: Titre, type: string, required: true, default: "Sortie kayak et paddle" }
+          - { name: date, label: Date, type: date, required: true }
+          - { name: heure, label: Heure, type: string, description: "Exemple : 10 h 30" }
+          - { name: lieu, label: Lieu, type: string, default: "Esplanade du Club Nautique" }
+          - { name: resume, label: Description courte, type: text }
+          - { name: affiche, label: Affiche ou photo (facultatif), type: image }
+          - { name: a_confirmer, label: Date à confirmer, type: boolean, default: false, description: "Affiche « Date à confirmer ». Décochez dès que la date est sûre" }
+          - { name: annule, label: Annulé (météo, imprévu…), type: boolean, default: false, description: "Affiche un tampon « Annulé » sans supprimer le rendez-vous" }
+          - { name: publie, label: Publié sur le site, type: boolean, default: true }
+      - name: rdv-nettoyages
+        label: Nettoyages de plage
+        type: collection
+        path: src/content/rendez-vous/nettoyages
+        view: { fields: [titre, date], primary: titre, sort: [date], default: { sort: date, order: asc } }
+        fields:
+          - { name: titre, label: Titre, type: string, required: true, default: "Nettoyons la plage" }
+          - { name: date, label: Date, type: date, required: true }
+          - { name: heure, label: Heure, type: string, description: "Exemple : 10 h 30" }
+          - { name: lieu, label: Lieu, type: string, default: "Devant le Club Nautique" }
+          - { name: resume, label: Description courte, type: text }
+          - { name: affiche, label: Affiche ou photo (facultatif), type: image }
+          - { name: a_confirmer, label: Date à confirmer, type: boolean, default: false, description: "Affiche « Date à confirmer ». Décochez dès que la date est sûre" }
+          - { name: annule, label: Annulé (météo, imprévu…), type: boolean, default: false, description: "Affiche un tampon « Annulé » sans supprimer le rendez-vous" }
+          - { name: publie, label: Publié sur le site, type: boolean, default: true }
+      - name: rdv-autres
+        label: Autres rendez-vous
+        type: collection
+        path: src/content/rendez-vous/autres
+        view: { fields: [titre, date], primary: titre, sort: [date], default: { sort: date, order: asc } }
+        fields:
+          - { name: titre, label: Titre, type: string, required: true }
+          - { name: date, label: Date, type: date, required: true }
+          - { name: heure, label: Heure, type: string, description: "Exemple : 10 h 30" }
+          - { name: lieu, label: Lieu, type: string }
+          - { name: resume, label: Description courte, type: text }
+          - { name: affiche, label: Affiche ou photo (facultatif), type: image }
+          - { name: a_confirmer, label: Date à confirmer, type: boolean, default: false, description: "Affiche « Date à confirmer ». Décochez dès que la date est sûre" }
+          - { name: annule, label: Annulé (météo, imprévu…), type: boolean, default: false, description: "Affiche un tampon « Annulé » sans supprimer le rendez-vous" }
+          - { name: publie, label: Publié sur le site, type: boolean, default: true }
 
   - name: partenaires
     label: Partenaires

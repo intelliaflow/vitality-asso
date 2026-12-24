@@ -27,7 +27,7 @@ Lighthouse local : 100 / 100 / 100 / 100 (perf, accessibilité, bonnes pratiques
 .pages.yml                      # schéma de l'interface d'édition
 src/content/infos/association.yml
 src/content/activites/*.md
-src/content/rendez-vous/*.md
+src/content/rendez-vous/<activité>/*.md
 public/images/                  # photos envoyées via le CMS
 src/styles/global.css           # toute la charte graphique
 ```
@@ -56,7 +56,7 @@ Adresse actuelle : https://intelliaflow.github.io/vitality-asso/
 ## Mise en service
 
 1. Dépôt > Settings > Pages > Source : **GitHub Actions** (fait).
-2. Chaque push sur `main` publie le site ; un rebuild automatique a lieu chaque lundi pour retirer les rendez-vous passés.
+2. Chaque push sur `main` publie le site ; un rebuild automatique a lieu chaque jour pour retirer les rendez-vous passés.
 3. Domaine personnalisé : Settings > Pages > Custom domain, puis enregistrements DNS chez le registrar (A/AAAA vers GitHub Pages, ou CNAME pour `www`). HTTPS automatique. `SITE` et `BASE` sont injectés par `configure-pages`, rien à modifier dans le code.
 4. Pages CMS : se connecter sur https://app.pagescms.org avec le compte GitHub propriétaire, ouvrir le dépôt, puis **Collaborators > Invite collaborator** (e-mail du président et d'un suppléant).
 5. Faire une première modification d'essai avec le guide [`docs/guide-mise-a-jour.md`](docs/guide-mise-a-jour.md).
@@ -67,7 +67,7 @@ Adresse actuelle : https://intelliaflow.github.io/vitality-asso/
 |---|---|---|
 | Infos de l'association | `src/content/infos/association.yml` | présentation, saison, téléphone, WhatsApp, cotisation, lieux, IBAN, galerie |
 | Activités | `src/content/activites/*.md` | horaire, lieu, tarif, photo ou illustration, publié |
-| Rendez-vous | `src/content/rendez-vous/*.md` | date, heure, lieu, affiche, annulé, publié |
+| Agenda (une rubrique par activité) | `src/content/rendez-vous/<activité>/*.md` | date, heure, lieu, affiche, annulé, publié |
 
 Un champ vide masque l'élément correspondant. Le schéma Zod (`src/content.config.ts`) bloque la publication si un champ obligatoire manque : l'ancienne version reste en ligne.
 

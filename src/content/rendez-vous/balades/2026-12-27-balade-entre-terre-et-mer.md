@@ -1,7 +1,7 @@
 ---
 titre: Balade entre terre et mer roches noir
 date: 2027-03-18
-heure: 12 h
+heure: "12 h - 14 h "
 lieu: Poste de secours du Parc des Graves
 resume: >-
 

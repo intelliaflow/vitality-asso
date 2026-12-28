@@ -15,5 +15,5 @@ resume: >-
   Villerville en toute tranquillité. 🥾✨
 a_confirmer: false
 annule: false
-publie: false
+publie: true
 ---

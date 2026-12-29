@@ -9,13 +9,19 @@ on:
   schedule:
     - cron: '15 4 * * *'
 
+# Where the site is published is chosen with the repository variable HEBERGEUR:
+#   unset        -> GitHub Pages (pilot, public repository)
+#   cloudflare   -> Cloudflare (final hosting, works with a private repository)
+#                   needs secrets CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID
+#                   and variable SITE_URL (e.g. https://vitality-asso.fr)
+
 permissions:
   contents: read
   pages: write
   id-token: write
 
 concurrency:
-  group: pages
+  group: publication
   cancel-in-progress: true
 
 jobs:
@@ -28,18 +34,29 @@ jobs:
           node-version: 22
           cache: npm
       - id: pages
+        if: vars.HEBERGEUR != 'cloudflare'
         uses: actions/configure-pages@v6
       - run: npm ci
       - run: npm run mer
       - run: npm run build
         env:
-          SITE: ${{ steps.pages.outputs.origin }}
-          BASE: ${{ steps.pages.outputs.base_path || '/' }}
-      - uses: actions/upload-pages-artifact@v5
+          SITE: ${{ vars.HEBERGEUR == 'cloudflare' && vars.SITE_URL || steps.pages.outputs.origin }}
+          BASE: ${{ vars.HEBERGEUR == 'cloudflare' && '/' || steps.pages.outputs.base_path || '/' }}
+          HEBERGEUR: ${{ vars.HEBERGEUR }}
+      - if: vars.HEBERGEUR != 'cloudflare'
+        uses: actions/upload-pages-artifact@v5
         with:
           path: dist
+      - if: vars.HEBERGEUR == 'cloudflare'
+        uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          wranglerVersion: "4.177.0"
+          command: deploy
 
-  deploy:
+  deploy-github-pages:
+    if: vars.HEBERGEUR != 'cloudflare'
     needs: build
     runs-on: ubuntu-latest
     environment:

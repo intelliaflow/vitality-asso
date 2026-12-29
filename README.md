@@ -7,7 +7,9 @@ Site vitrine de l'association Vitality Asso (Villerville, Calvados). Une page pr
 | Document | Pour qui |
 |---|---|
 | [docs/dossier-presentation.md](docs/dossier-presentation.md) | Bureau de l'association : contenu, hébergement, coûts, décisions, mise en service |
-| [docs/guide-mise-a-jour.md](docs/guide-mise-a-jour.md) | Éditeur du site (président) : mises à jour pas à pas, sans connaissance technique |
+| [docs/guide-administrateur.md](docs/guide-administrateur.md) | Président (administrateur) : tout le contenu, activités, invitations, historique |
+| [docs/guide-responsable-activite.md](docs/guide-responsable-activite.md) | Responsables d'activité : gérer les rendez-vous de leur activité |
+| [docs/bascule-hebergement.md](docs/bascule-hebergement.md) | Mise en service sur le domaine de l'association (Cloudflare, dépôt privé) |
 
 ## Stack
 
@@ -59,7 +61,7 @@ Adresse actuelle : https://intelliaflow.github.io/vitality-asso/
 2. Chaque push sur `main` publie le site ; un rebuild automatique a lieu chaque jour pour retirer les rendez-vous passés.
 3. Domaine personnalisé : Settings > Pages > Custom domain, puis enregistrements DNS chez le registrar (A/AAAA vers GitHub Pages, ou CNAME pour `www`). HTTPS automatique. `SITE` et `BASE` sont injectés par `configure-pages`, rien à modifier dans le code.
 4. Pages CMS : se connecter sur https://app.pagescms.org avec le compte GitHub propriétaire, ouvrir le dépôt, puis **Collaborators > Invite collaborator** (e-mail du président et d'un suppléant).
-5. Faire une première modification d'essai avec le guide [`docs/guide-mise-a-jour.md`](docs/guide-mise-a-jour.md).
+5. Faire une première modification d'essai avec le guide [`docs/guide-administrateur.md`](docs/guide-administrateur.md).
 
 ## Contenus éditables
 

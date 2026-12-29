@@ -4,6 +4,8 @@ import Base from '../layouts/Base.astro';
 import { withBase } from '../lib/format';
 
 const infos = (await getEntry('infos', 'association'))!.data;
+// Host named in the legal notice follows the deployment target set in CI.
+const cloudflare = process.env.HEBERGEUR === 'cloudflare';
 ---
 <Base title="Mentions légales" description={`Mentions légales du site de ${infos.nom}.`}>
   <header class="entete">
@@ -21,10 +23,16 @@ const infos = (await getEntry('infos', 'association'))!.data;
     </p>
 
     <h2><span>Hébergement</span></h2>
-    <p>
-      GitHub Pages, service de GitHub, Inc., 88 Colin P. Kelly Jr. Street,
-      San Francisco, CA 94107, États-Unis.
-    </p>
+    {cloudflare ? (
+      <p>
+        Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, États-Unis.
+      </p>
+    ) : (
+      <p>
+        GitHub Pages, service de GitHub, Inc., 88 Colin P. Kelly Jr. Street,
+        San Francisco, CA 94107, États-Unis.
+      </p>
+    )}
 
     <h2><span>Données personnelles</span></h2>
     <p>
